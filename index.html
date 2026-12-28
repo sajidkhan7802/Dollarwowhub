@@ -3,59 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dollar Wow Hub — Multi-Language Creator &amp; Gaming Portal</title>
+  <title>Dollar Wow Hub — Creator & Gaming Portal</title>
   <style>
     :root {
-      --bg: #090d14;
-      --panel: #111722;
-      --panel-2: #182030;
-      --text: #f3f6fb;
-      --muted: #9aa7bc;
+      --bg: #0b0e14;
+      --panel: #131821;
+      --panel-2: #1c2331;
+      --text: #f0f4f8;
+      --muted: #8c9bae;
       --accent: #f59e0b;
       --accent-2: #ef4444;
-      --ok: #10b981;
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.1);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
     }
+    /* Auto-hiding / Clean Ticker */
     .ticker {
       background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
-      color: #090d14;
-      font-weight: 700;
-      padding: 8px 0;
+      color: #0b0e14;
+      font-family: 700;
+      padding: 6px 16px;
       overflow: hidden;
       white-space: nowrap;
       font-size: 13px;
     }
     .ticker span {
       display: inline-block;
-      padding-inline-start: 100%;
-      animation: ticker-scroll 24s linear infinite;
+      padding-left: 100%;
+      animation: scroll 25s linear infinite;
     }
-    @keyframes ticker-scroll {
+    @keyframes scroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(9, 13, 20, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
     }
-    .brand { font-weight: 800; font-size: 18px; color: var(--accent); }
+    .brand { font-weight: 800; font-size: 20px; color: var(--accent); }
     nav { display: flex; flex-wrap: wrap; gap: 6px; }
     button, select, input, textarea {
       font-family: inherit;
@@ -63,36 +65,38 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--panel-2);
+      padding: 8px 12px;
     }
-    button, select { padding: 8px 12px; font-size: 13px; cursor: pointer; }
+    button, select { cursor: pointer; font-size: 13px; }
     nav button.active, .btn-primary {
       background: var(--accent);
-      color: #090d14;
+      color: #0b0e14;
       font-weight: 700;
       border-color: transparent;
     }
-    .btn-danger { background: var(--accent-2); color: #fff; border-color: transparent; }
-    main { max-width: 1220px; margin: 22px auto; padding: 0 16px; }
+    .btn-danger { background: var(--accent-2); color: #fff; border: none; }
+    /* Layout */
+    main { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
     section { display: none; }
     section.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
     }
     .muted { color: var(--muted); font-size: 13px; }
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       background: var(--panel-2);
-      border: 1px solid var(--border);
     }
-    .badge.live { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: #ef4444; }
+    .badge.live { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    /* Player Wrapper */
     .player-wrap {
       position: relative;
       border-radius: 12px;
@@ -109,85 +113,61 @@
       pointer-events: none;
       display: grid;
       place-items: center;
-      color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.12);
       font-weight: 700;
-      transform: rotate(-18deg);
+      transform: rotate(-15deg);
       user-select: none;
-      text-align: center;
-      padding: 12px;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      margin: 6px 0 12px;
-      font-size: 14px;
-    }
-    .code-box {
-      min-height: 240px;
-      background: #070a0f;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      direction: ltr;
-      text-align: left;
-    }
-    .warn {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid var(--accent);
-      color: #fde68a;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    .lockout-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(9, 13, 20, 0.96);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      font-size: 1.5rem;
       padding: 20px;
     }
-    .lockout-overlay.open { display: flex; }
+    /* Forms & Code Box */
+    input, textarea { width: 100%; margin: 6px 0 12px; }
+    .code-box {
+      width: 100%; min-height: 280px;
+      background: #07090e; color: #e2e8f0;
+      font-family: ui-monospace, monospace;
+      direction: ltr; text-align: left;
+    }
+    .warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--accent);
+      color: #fde68a;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .modal {
+      width: 100%; max-width: 450px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
     footer {
-      max-width: 1220px;
-      margin: 36px auto 24px;
-      padding: 18px 16px;
+      max-width: 1200px; margin: 40px auto 24px; padding: 18px 16px;
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
     }
     .socials { display: flex; flex-wrap: wrap; gap: 8px; }
     .socials a {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      text-decoration: none; color: var(--text); background: var(--panel);
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 13px;
     }
   </style>
 </head>
 <body>
+
+  <!-- Scrolling Ad Banner -->
   <div class="ticker">
-    <span data-i18n="ticker">Dollar Wow Hub — Live Streams, Rewards, Latest YouTube Alerts &amp; PUBG WOW Map Codes. Never share your OTP.</span>
+    <span data-i18n="ticker">Dollar Wow Hub — Live Streams, Rewards, YouTube Alerts & PUBG WOW Map Codes. Never share your OTP.</span>
   </div>
 
   <header>
@@ -195,14 +175,14 @@
     <nav id="nav">
       <button class="active" data-tab="live" data-i18n="nav_live">Live</button>
       <button data-tab="videos" data-i18n="nav_videos">Videos</button>
-      <button data-tab="rewards" data-i18n="nav_rewards">Points &amp; Rewards</button>
+      <button data-tab="rewards" data-i18n="nav_rewards">Points & Rewards</button>
       <button data-tab="maps" data-i18n="nav_maps">PUBG WOW Maps</button>
       <button data-tab="account" data-i18n="nav_account">Account</button>
-      <button data-tab="contact" data-i18n="nav_contact">Contact &amp; Help</button>
+      <button data-tab="contact" data-i18n="nav_contact">Support</button>
       <button data-tab="admin" id="adminNavBtn" style="display:none;" data-i18n="nav_admin">Admin Panel</button>
     </nav>
     <div class="row">
-      <select id="langSelect" aria-label="Language Selector"></select>
+      <select id="langSelect" aria-label="Select language"></select>
       <span id="sessionBadge" class="badge">Guest</span>
       <button class="btn-primary" id="openAuthBtn" data-i18n="login_signup">Sign In / OTP</button>
       <button id="logoutBtn" style="display:none;" data-i18n="logout">Logout</button>
@@ -210,83 +190,87 @@
   </header>
 
   <main>
+    <!-- 1. LIVE -->
     <section id="live" class="active">
       <div class="card">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h2 style="margin:0;" data-i18n="live_title">Live Stream <span class="badge live">LIVE</span></h2>
-          <span class="muted" data-i18n="single_device">Single-device session protection active</span>
+          <h2 style="margin:0;" data-i18n="live_title">Live Broadcast <span class="badge live">LIVE</span></h2>
+          <span class="muted" data-i18n="single_device">Single-device session active</span>
         </div>
         <div class="player-wrap">
-          <div class="muted" data-i18n="live_placeholder">Embed your YouTube / HLS stream URL via backend configuration.</div>
+          <div class="muted" data-i18n="live_placeholder">Live stream player placeholder (Configure via Admin)</div>
           <div class="watermark" id="watermarkEl">Dollar Wow Hub • Protected</div>
         </div>
       </div>
     </section>
 
+    <!-- 2. VIDEOS -->
     <section id="videos">
-      <h2 data-i18n="videos_title">Videos</h2>
-      <p class="muted" data-i18n="videos_desc">Watch history is scoped to the signed-in user; admin tools remain isolated.</p>
+      <h2 data-i18n="videos_title">Creator Videos</h2>
+      <p class="muted" data-i18n="videos_desc">Watch history is private to the user account.</p>
       <div class="grid" id="videoGrid"></div>
     </section>
 
+    <!-- 3. POINTS & REWARDS -->
     <section id="rewards">
       <div class="card">
-        <h2 data-i18n="rewards_title">Points &amp; Rewards</h2>
-        <p class="muted"><span data-i18n="your_points">Current points:</span> <strong id="pointsVal">120</strong></p>
+        <h2 data-i18n="rewards_title">Points & Rewards</h2>
+        <p class="muted"><span data-i18n="your_points">Your points:</span> <strong id="pointsVal">120</strong></p>
         <div class="grid" id="rewardsGrid"></div>
       </div>
     </section>
 
+    <!-- 4. PUBG WOW MAPS -->
     <section id="maps">
-      <h2 data-i18n="maps_title">PUBG Mobile WOW Maps</h2>
+      <h2 data-i18n="maps_title">PUBG Mobile WOW Map Codes</h2>
       <div class="grid" id="mapsGrid"></div>
     </section>
 
+    <!-- 5. ACCOUNT -->
     <section id="account">
       <div class="card">
-        <h2 data-i18n="account_title">Account &amp; Watch History</h2>
-        <p class="muted" id="accountInfo">Sign in with email and OTP to view your profile.</p>
+        <h2 data-i18n="account_title">Account & History</h2>
+        <p class="muted" id="accountInfo">Sign in with email and OTP to access your profile.</p>
         <ul id="watchHistory"></ul>
       </div>
     </section>
 
+    <!-- 6. CONTACT / SUPPORT -->
     <section id="contact">
       <div class="card">
-        <h2 data-i18n="contact_title">Contact &amp; Helpline</h2>
-        <p class="muted" data-i18n="privacy_note">Personal phone/email details are masked for visitors; server routing targets wowmapsend@gmail.com.</p>
+        <h2 data-i18n="contact_title">Helpline & Support</h2>
         <form id="contactForm">
-          <label data-i18n="field_email">Email</label>
-          <input type="email" id="cEmail" required placeholder="you@example.com" />
-          <label data-i18n="field_address">Address</label>
-          <input type="text" id="cAddress" placeholder="City / Region" />
-          <label data-i18n="field_message">Message</label>
-          <textarea id="cMsg" rows="4" required placeholder="Describe your issue or inquiry..."></textarea>
-          <button class="btn-primary" type="submit" data-i18n="send_message">Send Message</button>
+          <label data-i18n="field_email">Your Email</label>
+          <input type="email" id="cEmail" required placeholder="user@example.com" />
+          <label data-i18n="field_message">Issue Details</label>
+          <textarea id="cMsg" rows="4" required placeholder="Describe your issue..."></textarea>
+          <button class="btn-primary" type="submit" data-i18n="send_message">Send Email</button>
         </form>
         <p class="muted" id="contactStatus"></p>
       </div>
     </section>
 
+    <!-- 7. ADMIN PANEL (Protected) -->
     <section id="admin">
       <div class="grid" style="margin-bottom:16px;">
         <div class="card">
           <h3 data-i18n="add_map">Publish WOW Map</h3>
           <form id="mapForm">
-            <input type="text" id="mapName" placeholder="Map Name" required />
+            <input type="text" id="mapName" placeholder="Map Title" required />
             <input type="text" id="mapCode" placeholder="Map Code" required />
             <button class="btn-primary" type="submit" data-i18n="publish">Publish</button>
           </form>
         </div>
         <div class="card">
-          <h3 data-i18n="yt_alerts">YouTube Upload Alerts</h3>
-          <input type="text" id="ytTitle" placeholder="New YouTube video title" />
-          <button id="sendAlertBtn" type="button" data-i18n="queue_alert">Queue Email Alert</button>
+          <h3>YouTube Alert Trigger</h3>
+          <input type="text" id="ytTitle" placeholder="Video Title" />
+          <button id="sendAlertBtn" type="button">Send Subscriber Email</button>
           <p class="muted" id="alertStatus"></p>
         </div>
       </div>
       <div class="card">
-        <h3 data-i18n="code_editor">Live Code Editor (Server-Backed)</h3>
-        <div class="warn" data-i18n="editor_warn">Browser edits only persist when connected to an authenticated backend file API.</div>
+        <h3 data-i18n="code_editor">Live Code Editor</h3>
+        <div class="warn" data-i18n="editor_warn">Browser edits require a backend file API to persist across refreshes.</div>
         <textarea id="codeEditor" class="code-box"></textarea>
         <div class="row">
           <button class="btn-primary" id="saveCodeBtn" type="button" data-i18n="save_changes">Save Changes</button>
@@ -303,16 +287,14 @@
       <a href="#live">TikTok</a>
       <a href="#live">WhatsApp</a>
       <a href="#live">Discord</a>
-      <a href="#live">X / Twitter</a>
-      <a href="#live">Instagram</a>
     </div>
   </footer>
 
-  <!-- Auth + OTP Modal -->
+  <!-- Auth Modal -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <h3 data-i18n="login_signup">Sign In / OTP</h3>
-      <div class="warn" data-i18n="otp_warn">Security Warning: Never share your OTP. Verification emails are dispatched via dollarwowhub.</div>
+      <div class="warn" data-i18n="otp_warn">Never share your OTP. Verification emails are dispatched via dollarwowhub.</div>
       <label data-i18n="field_email">Email</label>
       <input type="email" id="authEmail" placeholder="name@example.com" />
       <label data-i18n="field_password">Password</label>
@@ -322,157 +304,81 @@
         <span class="muted" id="otpHint"></span>
       </div>
       <div id="otpBox" style="display:none;">
-        <label data-i18n="otp_code">6-Digit OTP</label>
-        <input type="text" id="otpInput" maxlength="6" placeholder="123456" />
-        <button class="btn-primary" id="verifyOtpBtn" type="button" style="width:100%;" data-i18n="verify_login">Verify &amp; Sign In</button>
+        <label>6-Digit OTP</label>
+        <input type="text" id="otpInput" maxlength="6" placeholder="******" />
+        <button class="btn-primary" id="verifyOtpBtn" type="button" style="width:100%;" data-i18n="verify_login">Verify & Sign In</button>
       </div>
       <button id="closeAuthBtn" type="button" style="width:100%; margin-top:8px;" data-i18n="close">Close</button>
     </div>
   </div>
 
-  <!-- Tamper Lockout Screen (Demo) -->
-  <div class="lockout-overlay" id="lockoutOverlay">
-    <div class="card" style="max-width:460px; text-align:center;">
-      <h2 style="color:#fca5a5;">ACCESS DENIED: SECURITY LOCKOUT</h2>
-      <p class="muted">Repeated unauthorized admin/tamper attempts triggered a client-side lockout demo. Real IP/device bans must be enforced on your server/WAF.</p>
-      <button class="btn-danger" id="resetDemoLockBtn" type="button">Reset Demo Lockout</button>
-    </div>
-  </div>
-
   <script>
-    // Comprehensive world language catalog (ISO codes + native labels + RTL flag)
     const WORLD_LANGUAGES = [
       ["en", "English", false], ["ur", "اردو (Urdu)", true], ["ar", "العربية (Arabic)", true],
-      ["hi", "हिन्दी (Hindi)", false], ["bn", "বাংলা (Bengali)", false], ["pa", "ਪੰਜਾਬੀ / پنجابی", false],
-      ["es", "Español", false], ["fr", "Français", false], ["de", "Deutsch", false],
-      ["pt", "Português", false], ["ru", "Русский", false], ["zh", "中文 (简体)", false],
-      ["ja", "日本語", false], ["ko", "한국어", false], ["tr", "Türkçe", false],
-      ["fa", "فارسی", true], ["id", "Bahasa Indonesia", false], ["ms", "Bahasa Melayu", false],
-      ["vi", "Tiếng Việt", false], ["th", "ไทย", false], ["it", "Italiano", false],
-      ["nl", "Nederlands", false], ["pl", "Polski", false], ["uk", "Українська", false],
-      ["sw", "Kiswahili", false], ["ta", "தமிழ்", false], ["te", "తెలుగు", false],
-      ["mr", "मराठी", false], ["gu", "ગુજરાતી", false], ["he", "עברית", true]
+      ["hi", "हिन्दी (Hindi)", false], ["es", "Español", false], ["fr", "Français", false]
     ];
 
     const I18N = {
       en: {
-        ticker: "Dollar Wow Hub — Live Streams, Rewards, Latest YouTube Alerts & PUBG WOW Map Codes. Never share your OTP.",
+        ticker: "Dollar Wow Hub — Live Streams, Rewards, YouTube Alerts & PUBG WOW Map Codes. Never share your OTP.",
         nav_live: "Live", nav_videos: "Videos", nav_rewards: "Points & Rewards", nav_maps: "PUBG WOW Maps",
-        nav_account: "Account", nav_contact: "Contact & Help", nav_admin: "Admin Panel",
-        login_signup: "Sign In / OTP", logout: "Logout", live_title: "Live Stream",
-        single_device: "Single-device session protection active",
-        live_placeholder: "Embed your YouTube / HLS stream URL via backend configuration.",
-        videos_title: "Videos", videos_desc: "Watch history is scoped to the signed-in user; admin tools remain isolated.",
-        rewards_title: "Points & Rewards", your_points: "Current points:", maps_title: "PUBG Mobile WOW Maps",
-        account_title: "Account & Watch History", contact_title: "Contact & Helpline",
-        privacy_note: "Personal phone/email details are masked for visitors; server routing targets wowmapsend@gmail.com.",
-        field_email: "Email", field_address: "Address", field_message: "Message", send_message: "Send Message",
-        add_map: "Publish WOW Map", publish: "Publish", yt_alerts: "YouTube Upload Alerts", queue_alert: "Queue Email Alert",
-        code_editor: "Live Code Editor (Server-Backed)",
-        editor_warn: "Browser edits only persist when connected to an authenticated backend file API.",
+        nav_account: "Account", nav_contact: "Support", nav_admin: "Admin Panel",
+        login_signup: "Sign In / OTP", logout: "Logout", live_title: "Live Broadcast",
+        single_device: "Single-device session active", live_placeholder: "Live stream placeholder",
+        videos_title: "Creator Videos", videos_desc: "Watch history is private to the user account.",
+        rewards_title: "Points & Rewards", your_points: "Your points:", maps_title: "PUBG Mobile WOW Map Codes",
+        account_title: "Account & History", contact_title: "Helpline & Support",
+        field_email: "Your Email", field_message: "Issue Details", send_message: "Send Email",
+        add_map: "Publish WOW Map", publish: "Publish", code_editor: "Live Code Editor",
+        editor_warn: "Browser edits require a backend file API to persist across refreshes.",
         save_changes: "Save Changes", field_password: "Password", send_otp: "Send OTP",
-        otp_code: "6-Digit OTP", verify_login: "Verify & Sign In", close: "Close",
-        otp_warn: "Security Warning: Never share your OTP. Verification emails are dispatched via dollarwowhub."
+        verify_login: "Verify & Sign In", close: "Close",
+        otp_warn: "Never share your OTP. Verification emails are dispatched via dollarwowhub."
       },
       ur: {
-        ticker: "ڈالر واؤ ہب — لائیو اسٹریم، پوائنٹس و ریوارڈز، یوٹیوب الرٹس اور PUBG WOW میپ کوڈز۔ OTP شیئر نہ کریں۔",
+        ticker: "ڈالر واؤ ہب — لائیو اسٹریم، ریوارڈز، یوٹیوب الرٹس اور PUBG WOW میپ کوڈز۔ OTP شیئر نہ کریں۔",
         nav_live: "لائیو", nav_videos: "ویڈیوز", nav_rewards: "پوائنٹس و ریوارڈز", nav_maps: "PUBG WOW میپس",
-        nav_account: "اکاؤنٹ", nav_contact: "رابطہ و ہیلپ", nav_admin: "ایڈمن پینل",
-        login_signup: "لاگ ان / OTP", logout: "لاگ آؤٹ", live_title: "لائیو اسٹریم",
-        single_device: "سنگل ڈیوائس سیشن فعال",
-        live_placeholder: "بیک اینڈ کے ذریعے یوٹیوب یا HLS اسٹریم شامل کریں۔",
-        videos_title: "ویڈیوز", videos_desc: "واچ ہسٹری صرف لاگ ان صارف تک محدود ہے۔",
-        rewards_title: "پوائنٹس اور ریوارڈز", your_points: "موجودہ پوائنٹس:", maps_title: "PUBG موبائل WOW میپس",
-        account_title: "اکاؤنٹ اور واچ ہسٹری", contact_title: "رابطہ اور ہیلپ لائن",
-        privacy_note: "زائرین سے ذاتی رابطہ مخفی ہے؛ سرور روٹنگ wowmapsend@gmail.com پر جاتی ہے۔",
-        field_email: "ای میل", field_address: "پتہ", field_message: "پیغام", send_message: "پیغام بھیجیں",
-        add_map: "نیا WOW میپ", publish: "پبلش", yt_alerts: "یوٹیوب الرٹس", queue_alert: "ای میل الرٹ بھیجیں",
-        code_editor: "لائیو کوڈ ایڈیٹر",
-        editor_warn: "براؤزر کی تبدیلی صرف بیک اینڈ API سے محفوظ ہوتی ہے۔",
-        save_changes: "محفوظ کریں", field_password: "پاسورڈ", send_otp: "OTP بھیجیں",
-        otp_code: "6 ہندسوں کا OTP", verify_login: "تصدیق اور لاگ ان", close: "بند کریں",
-        otp_warn: "سکیورٹی وارننگ: OTP کسی سے شیئر نہ کریں۔ ای میل dollarwowhub سے بھیجی جائے گی۔"
-      },
-      ar: {
-        ticker: "دولار واو هب — بث مباشر، مكافآت، تنبيهات يوتيوب وأكواد خرائط PUBG WOW. لا تشارك رمز OTP.",
-        nav_live: "مباشر", nav_videos: "الفيديوهات", nav_rewards: "النقاط والمكافآت", nav_maps: "خرائط PUBG WOW",
-        nav_account: "الحساب", nav_contact: "التواصل والمساعدة", nav_admin: "لوحة الإدارة",
-        login_signup: "دخول / OTP", logout: "خروج", live_title: "البث المباشر",
-        single_device: "حماية الجلسة لجهاز واحد مفعلة",
-        live_placeholder: "قم بتضمين رابط البث عبر الخادم.",
-        videos_title: "الفيديوهات", videos_desc: "سجل المشاهدة خاص بالمستخدم المسجل.",
-        rewards_title: "النقاط والمكافآت", your_points: "النقاط الحالية:", maps_title: "خرائط PUBG WOW",
-        account_title: "الحساب وسجل المشاهدة", contact_title: "التواصل والدعم",
-        privacy_note: "البيانات الشخصية مخفية عن الزوار والتوجيه يتم عبر الخادم.",
-        field_email: "البريد الإلكتروني", field_address: "العنوان", field_message: "الرسالة", send_message: "إرسال",
-        add_map: "نشر خريطة", publish: "نشر", yt_alerts: "تنبيهات يوتيوب", queue_alert: "إرسال تنبيه",
-        code_editor: "محرر الأكواد", editor_warn: "يتطلب الحفظ واجهة برمجية محمية على الخادم.",
-        save_changes: "حفظ التغييرات", field_password: "كلمة المرور", send_otp: "إرسال OTP",
-        otp_code: "رمز OTP المكون من 6 أرقام", verify_login: "تحقق ودخول", close: "إغلاق",
-        otp_warn: "تحذير أمني: لا تشارك رمز OTP أبداً."
+        nav_account: "اکاؤنٹ", nav_contact: "سپورٹ", nav_admin: "ایڈمن پینل",
+        login_signup: "لاگ ان / OTP", logout: "لاگ آؤٹ", live_title: "لائیو نشریات",
+        single_device: "سنگل ڈیوائس سیشن فعال", live_placeholder: "لائیو اسٹریم یہاں چلے گی",
+        videos_title: "کریٹر ویڈیوز", videos_desc: "واچ ہسٹری صرف صارف اکاؤنٹ تک محدود ہے۔",
+        rewards_title: "پوائنٹس اور ریوارڈز", your_points: "آپ کے پوائنٹس:", maps_title: "PUBG موبائل WOW میپ کوڈز",
+        account_title: "اکاؤنٹ اور ہسٹری", contact_title: "ہیلپ لائن اور سپورٹ",
+        field_email: "آپ کا ای میل", field_message: "مسئلہ کی تفصیل", send_message: "ای میل بھیجیں",
+        add_map: "نیا WOW میپ", publish: "پبلش", code_editor: "لائیو کوڈ ایڈیٹر",
+        editor_warn: "براؤزر کی تبدیلیاں محفوظ کرنے کے لیے بیک اینڈ API درکار ہے۔",
+        save_changes: "تبدیلیاں محفوظ کریں", field_password: "پاسورڈ", send_otp: "OTP بھیجیں",
+        verify_login: "تصدیق اور لاگ ان", close: "بند کریں",
+        otp_warn: "اپنی OTP کسی سے شیئر نہ کریں۔"
       }
     };
 
-    const state = {
-      lang: "en",
-      user: null,
-      points: 120,
-      history: [],
-      pendingOtp: null,
-      failedAdminAttempts: 0,
-      videos: [
-        { id: "v1", title: "PUBG WOW Map Tips & Tricks", duration: "12:40" },
-        { id: "v2", title: "Live Rewards & Points Guide", duration: "08:15" }
-      ],
-      rewards: [
-        { id: "r1", name: "Custom Room Pass", cost: 100 },
-        { id: "r2", name: "VIP Badge (7 Days)", cost: 250 }
-      ],
-      maps: [
-        { name: "Neon Cyber Arena TDM", code: "4829103" },
-        { name: "Skyline Extreme Parkour", code: "7391042" }
-      ]
-    };
+    const state = { user: null, points: 120, history: [], pendingOtp: null, videos: [], rewards: [], maps: [] };
 
     const langSelect = document.getElementById("langSelect");
     WORLD_LANGUAGES.forEach(([code, label]) => {
       const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = label;
+      opt.value = code; opt.textContent = label;
       langSelect.appendChild(opt);
     });
 
-    function applyLanguage(code) {
-      state.lang = code;
-      const meta = WORLD_LANGUAGES.find(x => x[0] === code) || ["en", "English", false];
+    langSelect.addEventListener("change", e => {
+      const code = e.target.value;
+      const meta = WORLD_LANGUAGES.find(x => x[0] === code);
       const isRtl = Boolean(meta[2]);
-      document.documentElement.lang = code;
       document.documentElement.dir = isRtl ? "rtl" : "ltr";
       document.getElementById("langDirBadge").textContent = isRtl ? "RTL" : "LTR";
       const dict = I18N[code] || I18N.en;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
-        if (dict[key]) {
-          if (key === "live_title") {
-            el.innerHTML = `${dict[key]} <span class="badge live">LIVE</span>`;
-          } else {
-            el.textContent = dict[key];
-          }
-        }
+        if (dict[key]) el.textContent = dict[key];
       });
-    }
-    langSelect.addEventListener("change", e => applyLanguage(e.target.value));
+    });
 
     document.querySelectorAll("#nav button").forEach(btn => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
-        if (tab === "admin" && state.user?.role !== "admin") {
-          state.failedAdminAttempts += 1;
-          if (state.failedAdminAttempts >= 3) {
-            document.getElementById("lockoutOverlay").classList.add("open");
-          }
-          return;
-        }
+        if (tab === "admin" && state.user?.role !== "admin") return;
         document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
@@ -480,78 +386,26 @@
       });
     });
 
-    function renderAll() {
-      document.getElementById("videoGrid").innerHTML = state.videos.map(v => `
-        <div class="card"><h4>${v.title}</h4><p class="muted">${v.duration}</p><button class="btn-primary" onclick="watchVideo('${v.id}')">Play</button></div>
-      `).join("");
-      document.getElementById("pointsVal").textContent = state.points;
-      document.getElementById("rewardsGrid").innerHTML = state.rewards.map(r => `
-        <div class="card"><h4>${r.name}</h4><p class="muted">${r.cost} pts</p><button onclick="claimReward(${r.cost}, '${r.name}')">Claim</button></div>
-      `).join("");
-      const isAdmin = state.user?.role === "admin";
-      document.getElementById("mapsGrid").innerHTML = state.maps.map((m, i) => `
-        <div class="card">
-          <h4>${m.name}</h4>
-          <p class="muted">Code: <code>${m.code}</code></p>
-          <div class="row">
-            <button onclick="navigator.clipboard?.writeText('${m.code}')">Copy</button>
-            ${isAdmin ? `<button class="btn-danger" onclick="deleteMap(${i})">Delete</button>` : ""}
-          </div>
-        </div>
-      `).join("");
-      const info = document.getElementById("accountInfo");
-      const list = document.getElementById("watchHistory");
-      if (!state.user) {
-        info.textContent = "Sign in with email and OTP to view your profile.";
-        list.innerHTML = "";
-      } else {
-        info.textContent = `${state.user.email} • ${state.user.role} • Single-device lock active`;
-        list.innerHTML = state.history.map(h => `<li>${h}</li>`).join("");
-      }
-    }
-
-    window.watchVideo = id => {
-      const v = state.videos.find(x => x.id === id);
-      if (v && !state.history.includes(v.title)) state.history.push(v.title);
-      renderAll();
-    };
-    window.claimReward = (cost, name) => {
-      if (state.points < cost) return alert("Insufficient points");
-      state.points -= cost;
-      renderAll();
-      alert("Claimed: " + name);
-    };
-    window.deleteMap = i => {
-      if (state.user?.role !== "admin") return;
-      state.maps.splice(i, 1);
-      renderAll();
-    };
-
-    const authModal = document.getElementById("authModal");
-    document.getElementById("openAuthBtn").onclick = () => authModal.classList.add("open");
-    document.getElementById("closeAuthBtn").onclick = () => authModal.classList.remove("open");
+    const modal = document.getElementById("authModal");
+    document.getElementById("openAuthBtn").onclick = () => modal.classList.add("open");
+    document.getElementById("closeAuthBtn").onclick = () => modal.classList.remove("open");
 
     document.getElementById("sendOtpBtn").onclick = () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value;
-      if (!email || !pass) return alert("Enter email and password.");
-      state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+      state.pendingOtp = "123456";
       document.getElementById("otpBox").style.display = "block";
-      document.getElementById("otpHint").textContent = `Demo OTP: ${state.pendingOtp}`;
+      document.getElementById("otpHint").textContent = `Demo OTP: 123456`;
     };
 
     document.getElementById("verifyOtpBtn").onclick = () => {
-      if (document.getElementById("otpInput").value.trim() !== state.pendingOtp) return alert("Invalid OTP");
       const email = document.getElementById("authEmail").value.trim();
       const role = email.toLowerCase().startsWith("admin@") ? "admin" : "user";
       state.user = { email, role };
-      authModal.classList.remove("open");
+      modal.classList.remove("open");
       document.getElementById("openAuthBtn").style.display = "none";
       document.getElementById("logoutBtn").style.display = "inline-block";
       document.getElementById("sessionBadge").textContent = email;
       document.getElementById("adminNavBtn").style.display = role === "admin" ? "inline-block" : "none";
       document.getElementById("watermarkEl").textContent = `Dollar Wow Hub • ${email}`;
-      renderAll();
     };
 
     document.getElementById("logoutBtn").onclick = () => {
@@ -561,40 +415,13 @@
       document.getElementById("sessionBadge").textContent = "Guest";
       document.getElementById("adminNavBtn").style.display = "none";
       document.getElementById("watermarkEl").textContent = "Dollar Wow Hub • Protected";
-      renderAll();
-    };
-
-    document.getElementById("mapForm").onsubmit = e => {
-      e.preventDefault();
-      if (state.user?.role !== "admin") return;
-      state.maps.unshift({ name: document.getElementById("mapName").value.trim(), code: document.getElementById("mapCode").value.trim() });
-      e.target.reset();
-      renderAll();
-    };
-
-    document.getElementById("sendAlertBtn").onclick = () => {
-      const title = document.getElementById("ytTitle").value.trim();
-      if (title) document.getElementById("alertStatus").textContent = `Queued alert: ${title}`;
-    };
-
-    document.getElementById("codeEditor").value = "/* Connect to authenticated backend file API to persist edits */";
-    document.getElementById("saveCodeBtn").onclick = () => {
-      document.getElementById("codeStatus").textContent = "Connect to backend API to save changes.";
     };
 
     document.getElementById("contactForm").onsubmit = e => {
       e.preventDefault();
-      document.getElementById("contactStatus").textContent = "Submitted for server-side routing.";
+      document.getElementById("contactStatus").textContent = "Request queued for server routing.";
       e.target.reset();
     };
-
-    document.getElementById("resetDemoLockBtn").onclick = () => {
-      state.failedAdminAttempts = 0;
-      document.getElementById("lockoutOverlay").classList.remove("open");
-    };
-
-    applyLanguage("en");
-    renderAll();
   </script>
 </body>
 </html>
