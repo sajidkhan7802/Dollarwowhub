@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dollarwowhub | Official Gaming & Tech Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060608;
+      --bg-surface: #0e0e13;
+      --bg-card: #14141c;
+      --bg-elevated: #1c1c26;
+      --bg-glass: rgba(6, 6, 8, 0.88);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1b5;
+      --accent: #ff1e3c;
+      --accent-glow: rgba(255, 30, 60, 0.35);
+      --accent-soft: rgba(255, 30, 60, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --font-heading: 'Orbitron', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 30, 60, 0.06), transparent 35%),
+        var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(255, 30, 60, 0.35);
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent); animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text-primary);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 4px 22px var(--accent-glow);
+    }
+    .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 8px; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 74px; z-index: 1000;
+      background: var(--bg-glass); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 14px; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800;
+    }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7a0014);
+      display: grid; place-items: center; font-size: 16px; overflow: hidden; flex-shrink: 0;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 1.3rem; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .hamburger {
+      display: none; background: none; border: 1px solid var(--border);
+      color: #fff; font-size: 1.1rem; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    }
+
+    /* Ad Banners */
+    .ad-slot {
+      margin: 24px 0;
+      background: linear-gradient(135deg, rgba(255,30,60,0.12), rgba(20,20,28,0.95));
+      border: 1px solid rgba(255,30,60,0.35);
+      border-radius: 14px; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .ad-slot-content { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
+    .ad-slot img { width: 120px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .ad-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero { padding: 118px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 900; line-height: 1.1; margin: 14px 0 16px; }
+    .hero h1 span { color: var(--accent); text-shadow: 0 0 28px var(--accent-glow); }
+    .hero p { font-size: 15px; color: var(--text-secondary); max-width: 560px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-card { background: var(--bg-card); border: 1px solid rgba(255, 30, 60, 0.3); border-radius: 18px; overflow: hidden; }
+    .hero-thumb { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; }
+    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: grid; place-items: center; cursor: pointer; }
+    .play-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 22px; color: #fff; }
+    .hero-card-meta { padding: 16px 20px; }
+
+    /* Stats */
+    .stats-section { padding: 16px 0 54px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+    .stat-card i { font-size: 1.6rem; color: var(--accent); margin-bottom: 8px; }
+    .stat-value { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; }
+    .stat-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; }
+
+    /* Videos */
+    .section { padding: 66px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .section-head h2 { font-family: var(--font-heading); font-size: clamp(1.45rem, 3vw, 2.1rem); text-transform: uppercase; }
+    .section-head h2 span { color: var(--accent); }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 400px; }
+    .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .search-box input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border); outline: none; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 20px; }
+    .video-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: 0.22s; }
+    .video-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .video-thumb { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .video-cat { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(6,6,8,0.85); border: 1px solid var(--border); }
+    .video-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .video-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+    .video-meta { margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
+
+    .pagination-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; }
+    .page-btn { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 700; cursor: pointer; }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* About & Contact */
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .about-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .social-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg-elevated); border: 1px solid var(--border); font-weight: 600; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); font-size: 13.5px; outline: none; }
+    .form-control:focus { border-color: var(--accent); }
+
+    footer { background: #040406; border-top: 1px solid var(--border); padding: 32px 0; margin-top: 36px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--text-secondary); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; position: relative; }
+    .modal-sm { max-width: 450px; padding: 26px; }
+    .modal-xl { max-width: 1160px; display: flex; flex-direction: column; }
+    .modal-close { position: absolute; top: 14px; right: 14px; z-index: 10; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.75); border: 1px solid var(--border); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+    .player-ratio { aspect-ratio: 16/9; width: 100%; background: #000; }
+    .player-ratio iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Admin Layout */
+    .admin-layout { display: grid; grid-template-columns: 235px 1fr; height: 72vh; min-height: 460px; }
+    .admin-sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
+    .admin-nav-btn { text-align: left; padding: 10px 13px; border-radius: 9px; background: transparent; border: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .admin-nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .admin-content { padding: 22px 26px; overflow-y: auto; height: 100%; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .admin-list-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .admin-footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--border); background: var(--bg-surface); }
+
+    .otp-box { background: rgba(255,30,60,0.08); border: 1px dashed rgba(255,30,60,0.45); border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 12.5px; }
+    .code-editor { width: 100%; min-height: 300px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; background: #050508; color: #93c5fd; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+
+    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; background: var(--bg-elevated); border: 1px solid var(--border); }
+    .toast.success { border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+    .toast.error { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact-grid, .admin-layout { grid-template-columns: 1fr; }
+      .admin-layout { height: auto; max-height: 76vh; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; background: var(--bg-surface); flex-direction: column; padding: 18px 20px; align-items: flex-start; gap: 12px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: inline-flex; }
+    }
+  </style>
+  <style id="customLiveCss"></style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-box" id="navLogo"><i class="fa-brands fa-youtube"></i></div>
+        <span id="navBrandName">dollarwowhub</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="openUserAuthBtn"><i class="fa-solid fa-user"></i> <span id="userAuthLabel">Sign Up / Login</span></button>
+        <a id="navSubBtn" href="https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <i class="fa-brands fa-youtube"></i> Subscribe
+        </a>
+        <button class="btn btn-sm" id="openAdminBtn"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge"><span class="pulse-dot"></span> <span id="heroBadge">Gaming &bull; Tech &bull; Entertainment</span></span>
+          <h1 id="heroTitle">Welcome to <span>dollarwowhub</span></h1>
+          <p id="heroSubtitle">High-octane gaming action, PUBG Mobile WOW map codes, live streams, tech breakdowns, and unforgettable highlights — automatically synced from YouTube.</p>
+          <div class="hero-cta">
+            <a href="#videos" class="btn btn-primary"><i class="fa-solid fa-play"></i> Watch Latest Videos</a>
+            <a id="heroChBtn" href="https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-youtube"></i> Visit Channel</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-thumb">
+            <img id="featuredThumb" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000&q=80" alt="Featured Video" />
+            <div class="play-overlay" id="featuredPlayBtn">
+              <div class="play-circle"><i class="fa-solid fa-play"></i></div>
+            </div>
+          </div>
+          <div class="hero-card-meta">
+            <span class="badge">Latest Upload</span>
+            <h3 id="featuredTitle" style="margin-top:8px;">Syncing latest video from YouTube...</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Ad Banner Slot -->
+      <div class="container">
+        <div id="adSlotTop" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="stats-section">
+      <div class="container stats-grid" id="statsGrid"></div>
+    </section>
+
+    <!-- Videos + Pagination -->
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Latest <span>Uploads</span></h2>
+            <p style="color:var(--text-secondary); font-size:13.5px;">Automatically synced from YouTube — newest uploads appear first.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12.5px; color:var(--text-secondary);" id="syncStatus">Ready</span>
+            <button class="btn btn-sm" id="syncNowBtn"><i class="fa-solid fa-rotate"></i> Sync YouTube</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="videoSearch" placeholder="Search videos by title..." />
+          </div>
+          <div class="filter-pills" id="categoryFilters"></div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="pagination-bar" id="paginationBar"></div>
+
+        <!-- Mid Ad Banner Slot -->
+        <div id="adSlotMid" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>About <span>dollarwowhub</span></h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="panel-card">
+            <span class="badge">Creator Profile</span>
+            <h3 style="font-size:20px; margin:12px 0 10px;">Built for Gamers & Creators</h3>
+            <p id="aboutText" style="color:var(--text-secondary);"></p>
+          </div>
+          <div class="panel-card">
+            <span class="badge">Channel Highlights</span>
+            <ul class="about-list" id="aboutHighlights"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (Email, Address, WhatsApp Number + Message) -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Connect & <span>Contact</span></h2></div>
+        </div>
+        <div class="contact-grid">
+          <div class="panel-card">
+            <h3 style="font-size:18px;">Official Social Channels</h3>
+            <p style="color:var(--text-secondary); font-size:13.5px; margin-top:6px;">Follow dollarwowhub across platforms.</p>
+            <div class="social-grid" id="socialGrid"></div>
+          </div>
+          <div class="panel-card">
+            <h3 style="font-size:18px; margin-bottom:14px;">Send a Message</h3>
+            <form id="contactForm">
+              <div class="form-group"><label>Your Name</label><input type="text" class="form-control" id="cName" required placeholder="Enter your name" /></div>
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Email Address</label><input type="email" class="form-control" id="cEmail" required placeholder="you@example.com" /></div>
+                <div class="form-group"><label>WhatsApp / Mobile Number</label><input type="tel" class="form-control" id="cWhatsapp" required placeholder="+92 300 0000000" /></div>
+              </div>
+              <div class="form-group"><label>Address</label><input type="text" class="form-control" id="cAddress" required placeholder="City, Area / Street Address" /></div>
+              <div class="form-group"><label>Message</label><textarea class="form-control" id="cMessage" rows="3" required placeholder="Write your message..."></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p id="footerText">&copy; 2026 dollarwowhub. All rights reserved.</p>
+      <p>Channel ID: <code style="color:var(--accent);" id="footerChannelId">UC30AkBtw5xNL9eRsEMNzZ2w</code></p>
+    </div>
+  </footer>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop hidden" id="videoModal">
+    <div class="modal">
+      <button class="modal-close" id="closeVideoModal">&times;</button>
+      <div class="player-ratio"><iframe id="playerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div style="padding:18px 22px;">
+        <span class="badge" id="playerCategory">Gameplay</span>
+        <h3 id="playerTitle" style="font-size:18px; margin:8px 0 4px;"></h3>
+        <p id="playerDate" style="font-size:13px; color:var(--text-secondary);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Sign Up / Login + Separate User Email OTP Modal -->
+  <div class="modal-backdrop hidden" id="userAuthModal">
+    <div class="modal modal-sm">
+      <button class="modal-close" id="closeUserAuthModal">&times;</button>
+      <div id="userLoggedInView" class="hidden">
+        <span class="badge">Member Account</span>
+        <h3 style="margin:12px 0 6px;" id="userProfileName"></h3>
+        <p style="font-size:13px; color:var(--text-secondary);" id="userProfileEmail"></p>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;" id="userProfileWa"></p>
+        <button class="btn btn-danger btn-sm" id="userLogoutBtn">Logout</button>
+      </div>
+
+      <div id="userAuthForms">
+        <div style="display:flex; gap:8px; margin-bottom:16px;">
+          <button class="pill active" id="tabUserSignup" type="button">Sign Up</button>
+          <button class="pill" id="tabUserLogin" type="button">Login</button>
+        </div>
+
+        <form id="userSignupForm">
+          <div class="form-group"><label>Full Name</label><input type="text" class="form-control" id="suName" required /></div>
+          <div class="form-group"><label>User Email (OTP goes to this email)</label><input type="email" class="form-control" id="suEmail" required /></div>
+          <div class="form-group"><label>WhatsApp / Mobile</label><input type="tel" class="form-control" id="suWhatsapp" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" class="form-control" id="suPass" required /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send OTP to User Email</button>
+        </form>
+
+        <form id="userLoginForm" class="hidden">
+          <div class="form-group"><label>User Email</label><input type="email" class="form-control" id="ulEmail" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" class="form-control" id="ulPass" required /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login & Send User OTP</button>
+        </form>
+
+        <div id="userOtpStep" class="hidden" style="margin-top:14px;">
+          <div class="otp-box" id="userOtpDemoHint"></div>
+          <div class="form-group"><label>Enter 6-Digit User Email OTP</label><input type="text" class="form-control" id="userOtpInput" maxlength="6" placeholder="123456" /></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="verifyUserOtpBtn">Verify User OTP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login + Admin Email OTP Modal -->
+  <div class="modal-backdrop hidden" id="loginModal">
+    <div class="modal modal-sm">
+      <button class="modal-close" id="closeLoginModal">&times;</button>
+      <span class="badge"><i class="fa-solid fa-lock"></i> Admin Access</span>
+      <h2 style="font-family:var(--font-heading); font-size:20px; margin:12px 0 6px;">Admin Login</h2>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;"><code>@sajiddollarwowhub</code> / <code>sajiddollarwowhub</code></p>
+
+      <form id="loginForm">
+        <div class="form-group"><label>Username</label><input type="text" class="form-control" id="loginUser" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" class="form-control" id="loginPass" required /></div>
+        <p id="loginError" style="color:#fca5a5; font-size:13px; margin-bottom:10px;" class="hidden"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Verify Password & Send Admin OTP</button>
+      </form>
+
+      <div id="adminOtpStep" class="hidden" style="margin-top:14px;">
+        <div class="otp-box" id="adminOtpDemoHint"></div>
+        <div class="form-group"><label>Enter 6-Digit Admin Email OTP</label><input type="text" class="form-control" id="adminOtpInput" maxlength="6" placeholder="123456" /></div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="verifyAdminOtpBtn">Unlock Admin Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin CMS Dashboard (Ads Manager + Live Code Editor + All Panels) -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal modal-xl">
+      <button class="modal-close" id="closeAdminModal">&times;</button>
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <div style="font-family:var(--font-heading); font-size:13px; font-weight:800; color:var(--accent); padding:6px 12px 12px;">ADMIN CMS</div>
+          <button class="admin-nav-btn active" data-panel="panel-general"><i class="fa-solid fa-sliders"></i> General</button>
+          <button class="admin-nav-btn" data-panel="panel-ads"><i class="fa-solid fa-rectangle-ad"></i> Ads System</button>
+          <button class="admin-nav-btn" data-panel="panel-code"><i class="fa-solid fa-code"></i> Live Code Editor</button>
+          <button class="admin-nav-btn" data-panel="panel-videos"><i class="fa-brands fa-youtube"></i> Videos</button>
+          <button class="admin-nav-btn" data-panel="panel-messages"><i class="fa-solid fa-envelope"></i> Inbox & Users</button>
+        </aside>
+
+        <div class="admin-content">
+          <div class="admin-panel" id="panel-general">
+            <h3>General & Branding</h3>
+            <div class="admin-grid-2">
+              <div class="form-group"><label>Brand Name</label><input type="text" class="form-control" id="cfgBrandName" /></div>
+              <div class="form-group"><label>Admin OTP Email (for admin only)</label><input type="email" class="form-control" id="cfgAdminEmail" /></div>
+              <div class="form-group"><label>Channel ID</label><input type="text" class="form-control" id="cfgChannelId" /></div>
+              <div class="form-group"><label>Videos Per Page</label><input type="number" min="1" max="24" class="form-control" id="cfgPerPage" /></div>
+            </div>
+            <div class="form-group"><label>Accent Color</label><input type="color" class="form-control" id="cfgAccent" style="height:44px; padding:4px;" /></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-ads">
+            <h3>Ads System Manager</h3>
+            <form id="addAdForm" style="background:var(--bg-surface); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:16px;">
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Ad Title</label><input type="text" class="form-control" id="adTitle" required placeholder="Sponsor / Gaming Deal" /></div>
+                <div class="form-group">
+                  <label>Placement</label>
+                  <select class="form-control" id="adSlot">
+                    <option value="top">Top Hero Banner</option>
+                    <option value="mid">Mid Videos Banner</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Target URL</label><input type="url" class="form-control" id="adUrl" required placeholder="https://..." /></div>
+                <div class="form-group"><label>Banner Image URL (optional)</label><input type="url" class="form-control" id="adImg" placeholder="https://..." /></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Ad</button>
+            </form>
+            <div id="adminAdsList"></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-code">
+            <h3>Live Website Code Editor (CSS & JS)</h3>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Edit custom CSS or JS directly from the website and apply live.</p>
+            <div class="form-group">
+              <label>Custom CSS</label>
+              <textarea id="codeEditorCss" class="code-editor" style="min-height:140px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Custom JS (runs on Apply)</label>
+              <textarea id="codeEditorJs" class="code-editor" style="min-height:140px;"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="applyCodeEditorBtn"><i class="fa-solid fa-play"></i> Apply Live Code</button>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-videos">
+            <h3>Add / Override Video</h3>
+            <form id="addVideoForm" style="background:var(--bg-surface); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+              <div class="admin-grid-2">
+                <div class="form-group"><label>YouTube Video ID</label><input type="text" class="form-control" id="newVidId" required /></div>
+                <div class="form-group"><label>Category</label><select class="form-control" id="newVidCat"><option>Gameplay</option><option>WOW Maps</option><option>Live</option><option>Tutorials</option></select></div>
+              </div>
+              <div class="form-group"><label>Title</label><input type="text" class="form-control" id="newVidTitle" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm">Add Video</button>
+            </form>
+            <div id="adminVideosList"></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-messages">
+            <h3>Contact Messages (Email, WhatsApp, Address)</h3>
+            <div id="adminMessagesList"></div>
+            <h3 style="margin-top:20px;">Registered Users</h3>
+            <div id="adminUsersList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-footer-bar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" id="restoreDefaultsBtn">Restore Defaults</button>
+          <button class="btn btn-sm" id="logoutBtn">Logout</button>
+        </div>
+        <button class="btn btn-primary" id="saveAllBtn"><i class="fa-solid fa-floppy-disk"></i> Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const STORAGE_KEY = "dollarwowhub_cms_v3";
+    const MESSAGES_KEY = "dollarwowhub_msgs_v3";
+    const USERS_KEY = "dollarwowhub_users_v3";
+    const SESSION_USER_KEY = "dollarwowhub_user_auth_v3";
+    const SESSION_ADMIN_KEY = "dollarwowhub_admin_auth_v3";
+
+    const EXPECTED_USER_HASH = "0452281ff30a20513b36a1ef5b379031631708d551ae1f564ac3c7e71dae4464";
+    const EXPECTED_PASS_HASH = "e419d38819082e42862f023088c9834d4ff1927296a2496bec3ed5c90f671a92";
+
+    const DEFAULT_CONFIG = {
+      brandName: "dollarwowhub",
+      adminEmail: "admin@dollarwowhub.local",
+      channelId: "UC30AkBtw5xNL9eRsEMNzZ2w",
+      videosPerPage: 6,
+      theme: { accent: "#ff1e3c" },
+      hero: {
+        badge: "Gaming • Tech • Entertainment",
+        title: "Welcome to *dollarwowhub*",
+        subtitle: "High-octane gaming action, PUBG Mobile WOW map codes, live streams, tech breakdowns, and unforgettable highlights."
+      },
+      about: {
+        text: "Welcome to dollarwowhub. Daily gaming highlights, WOW map codes, and community events.",
+        highlights: ["Daily PUBG Mobile & WOW Map Code drops", "Live tournament streams", "Pro guides & setups"]
+      },
+      stats: [
+        { icon: "fa-solid fa-video", label: "Video Quality", value: "HD / 4K" },
+        { icon: "fa-solid fa-fire", label: "Fresh Uploads", value: "Weekly" },
+        { icon: "fa-solid fa-users", label: "Community", value: "Global" },
+        { icon: "fa-solid fa-trophy", label: "Original Content", value: "100%" }
+      ],
+      socials: [
+        { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w" },
+        { name: "TikTok", icon: "fa-brands fa-tiktok", url: "https://www.tiktok.com/" },
+        { name: "Instagram", icon: "fa-brands fa-instagram", url: "https://www.instagram.com/" },
+        { name: "Discord", icon: "fa-brands fa-discord", url: "https://discord.com/" }
+      ],
+      ads: [
+        { id: "ad-1", title: "Official DollarWowHub Gaming Gear & Map Codes", slot: "top", url: "https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=70" }
+      ],
+      customCss: "",
+      customJs: "",
+      manualVideos: []
+    };
+
+    let config = loadConfig();
+    let syncedVideos = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let currentPage = 1;
+    let pendingAdminOtp = null;
+    let pendingUserOtp = null;
+    let pendingUserRecord = null;
+
+    function loadConfig() {
+      try { return { ...DEFAULT_CONFIG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return structuredClone(DEFAULT_CONFIG); }
+    }
+    function saveConfig() { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function toast(msg, type = "success") {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      document.getElementById("toastWrap").appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function applyConfig() {
+      document.documentElement.style.setProperty("--accent", config.theme.accent);
+      document.getElementById("navBrandName").textContent = config.brandName;
+      document.getElementById("footerChannelId").textContent = config.channelId;
+      document.getElementById("heroBadge").textContent = config.hero.badge;
+      document.getElementById("heroTitle").innerHTML = config.hero.title.replace(/\*(.+?)\*/g, "<span>$1</span>");
+      document.getElementById("heroSubtitle").textContent = config.hero.subtitle;
+      document.getElementById("aboutText").textContent = config.about.text;
+      document.getElementById("aboutHighlights").innerHTML = config.about.highlights.map(h => `<li><i class="fa-solid fa-bolt" style="color:var(--accent);"></i> ${h}</li>`).join("");
+      document.getElementById("statsGrid").innerHTML = config.stats.map(s => `<div class="stat-card"><i class="${s.icon}"></i><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`).join("");
+      document.getElementById("socialGrid").innerHTML = config.socials.map(s => `<a class="social-card" href="${s.url}" target="_blank" rel="noopener"><i class="${s.icon}"></i> ${s.name}</a>`).join("");
+      document.getElementById("customLiveCss").textContent = config.customCss || "";
+
+      renderAdSlot("top", "adSlotTop");
+      renderAdSlot("mid", "adSlotMid");
+      renderUserHeaderState();
+      renderVideos();
+    }
+
+    function renderAdSlot(slot, elId) {
+      const el = document.getElementById(elId);
+      const ad = (config.ads || []).find(a => a.slot === slot);
+      if (!ad) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+      el.className = "ad-slot";
+      el.innerHTML = `
+        <div class="ad-slot-content">
+          ${ad.img ? `<img src="${ad.img}" alt="${ad.title}" />` : ""}
+          <div><span class="ad-tag">Ad</span> <strong style="margin-left:6px;">${ad.title}</strong></div>
+        </div>
+        <a href="${ad.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Sponsor</a>
+      `;
+    }
+
+    async function syncYouTubeVideos(showToast = false) {
+      const rss = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${config.channelId}`);
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rss}`);
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.items)) {
+          syncedVideos = data.items.map(item => {
+            const m = (item.guid || item.link || "").match(/(?:yt:video:|v=)([a-zA-Z0-9_-]{11})/);
+            const id = m ? m[1] : "";
+            return { id, title: item.title || "Video", category: "Gameplay", date: item.pubDate || new Date().toISOString(), thumb: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "" };
+          }).filter(v => v.id);
+          document.getElementById("syncStatus").textContent = `Synced ${syncedVideos.length}`;
+          if (showToast) toast(`Synced ${syncedVideos.length} videos`);
+        }
+      } catch {
+        document.getElementById("syncStatus").textContent = "Offline";
+      }
+      renderVideos();
+    }
+
+    function getAllVideos() {
+      const map = new Map();
+      syncedVideos.forEach(v => map.set(v.id, v));
+      (config.manualVideos || []).forEach(v => map.set(v.id, v));
+      return Array.from(map.values());
+    }
+
+    function renderCategories() {
+      const cats = ["All", "Gameplay", "WOW Maps", "Live", "Tutorials"];
+      document.getElementById("categoryFilters").innerHTML = cats.map(c => `<button class="pill ${activeCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      document.querySelectorAll("#categoryFilters .pill").forEach(b => b.onclick = () => { activeCategory = b.dataset.cat; currentPage = 1; renderCategories(); renderVideos(); });
+    }
+
+    function renderVideos() {
+      const all = getAllVideos();
+      if (all.length) {
+        document.getElementById("featuredThumb").src = all[0].thumb;
+        document.getElementById("featuredTitle").textContent = all[0].title;
+        document.getElementById("featuredPlayBtn").onclick = () => openPlayer(all[0]);
+      }
+      const filtered = all.filter(v => (activeCategory === "All" || v.category === activeCategory) && (!searchQuery || v.title.toLowerCase().includes(searchQuery.toLowerCase())));
+      const perPage = Math.max(1, Number(config.videosPerPage) || 6);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const items = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+      document.getElementById("videoGrid").innerHTML = items.map(v => `
+        <article class="video-card" data-id="${v.id}">
+          <div class="video-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy" /><span class="video-cat">${v.category}</span></div>
+          <div class="video-body"><h3 class="video-title">${v.title}</h3><div class="video-meta"><span>YouTube</span><span style="color:var(--accent);font-weight:600;">Watch</span></div></div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".video-card").forEach(c => c.onclick = () => { const v = all.find(x => x.id === c.dataset.id); if (v) openPlayer(v); });
+      document.getElementById("paginationBar").innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1)
+        .map(p => `<button class="page-btn ${p === currentPage ? "active" : ""}" data-p="${p}">${p}</button>`).join("");
+      document.querySelectorAll("#paginationBar .page-btn").forEach(b => b.onclick = () => { currentPage = Number(b.dataset.p); renderVideos(); });
+    }
+
+    function openPlayer(v) {
+      document.getElementById("playerIframe").src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+      document.getElementById("playerTitle").textContent = v.title;
+      document.getElementById("playerCategory").textContent = v.category;
+      document.getElementById("videoModal").classList.remove("hidden");
+    }
+    document.getElementById("closeVideoModal").onclick = () => { document.getElementById("playerIframe").src = ""; document.getElementById("videoModal").classList.add("hidden"); };
+
+    // Contact form with Email, WhatsApp, Address
+    document.getElementById("contactForm").onsubmit = (e) => {
+      e.preventDefault();
+      const msgs = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]");
+      msgs.unshift({
+        name: cName.value.trim(),
+        email: cEmail.value.trim(),
+        whatsapp: cWhatsapp.value.trim(),
+        address: cAddress.value.trim(),
+        message: cMessage.value.trim(),
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(MESSAGES_KEY, JSON.stringify(msgs));
+      e.target.reset();
+      toast("Message sent with WhatsApp & address!");
+    };
+
+    // User Sign Up / Login + Separate User Email OTP (never admin email)
+    function renderUserHeaderState() {
+      const u = JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || "null");
+      document.getElementById("userAuthLabel").textContent = u ? u.name : "Sign Up / Login";
+      document.getElementById("userLoggedInView").classList.toggle("hidden", !u);
+      document.getElementById("userAuthForms").classList.toggle("hidden", !!u);
+      if (u) {
+        userProfileName.textContent = u.name;
+        userProfileEmail.textContent = `Email: ${u.email}`;
+        userProfileWa.textContent = `WhatsApp: ${u.whatsapp}`;
+      }
+    }
+
+    openUserAuthBtn.onclick = () => { renderUserHeaderState(); userAuthModal.classList.remove("hidden"); };
+    closeUserAuthModal.onclick = () => userAuthModal.classList.add("hidden");
+    tabUserSignup.onclick = () => { tabUserSignup.classList.add("active"); tabUserLogin.classList.remove("active"); userSignupForm.classList.remove("hidden"); userLoginForm.classList.add("hidden"); };
+    tabUserLogin.onclick = () => { tabUserLogin.classList.add("active"); tabUserSignup.classList.remove("active"); userLoginForm.classList.remove("hidden"); userSignupForm.classList.add("hidden"); };
+
+    function issueUserOtp(record) {
+      pendingUserRecord = record;
+      pendingUserOtp = String(Math.floor(100000 + Math.random() * 900000));
+      userOtpStep.classList.remove("hidden");
+      userOtpDemoHint.innerHTML = `OTP sent to <strong>${record.email}</strong> (Demo code: <code>${pendingUserOtp}</code>). Connect EmailJS/backend for live inbox delivery.`;
+    }
+
+    userSignupForm.onsubmit = (e) => {
+      e.preventDefault();
+      issueUserOtp({ name: suName.value.trim(), email: suEmail.value.trim(), whatsapp: suWhatsapp.value.trim(), pass: suPass.value });
+    };
+
+    userLoginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      const found = users.find(x => x.email.toLowerCase() === ulEmail.value.trim().toLowerCase() && x.pass === ulPass.value);
+      if (!found) return toast("User not found or wrong password.", "error");
+      issueUserOtp(found);
+    };
+
+    verifyUserOtpBtn.onclick = () => {
+      if (userOtpInput.value.trim() !== pendingUserOtp) return toast("Invalid user OTP.", "error");
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      if (!users.some(x => x.email === pendingUserRecord.email)) {
+        users.push(pendingUserRecord);
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+      sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(pendingUserRecord));
+      userOtpStep.classList.add("hidden");
+      userOtpInput.value = "";
+      renderUserHeaderState();
+      toast(`Verified ${pendingUserRecord.email}!`);
+    };
+
+    userLogoutBtn.onclick = () => { sessionStorage.removeItem(SESSION_USER_KEY); renderUserHeaderState(); toast("User logged out."); };
+
+    // Admin Login + Admin Email OTP
+    openAdminBtn.onclick = () => {
+      if (sessionStorage.getItem(SESSION_ADMIN_KEY) === "true") { populateAdmin(); adminModal.classList.remove("hidden"); }
+      else loginModal.classList.remove("hidden");
+    };
+    closeLoginModal.onclick = () => loginModal.classList.add("hidden");
+    closeAdminModal.onclick = () => adminModal.classList.add("hidden");
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const uHash = await sha256(loginUser.value.trim());
+      const pHash = await sha256(loginPass.value);
+      if (uHash !== EXPECTED_USER_HASH || pHash !== EXPECTED_PASS_HASH) {
+        loginError.textContent = "Invalid credentials.";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      loginError.classList.add("hidden");
+      pendingAdminOtp = String(Math.floor(100000 + Math.random() * 900000));
+      adminOtpStep.classList.remove("hidden");
+      adminOtpDemoHint.innerHTML = `Admin OTP sent to <strong>${config.adminEmail}</strong> (Demo code: <code>${pendingAdminOtp}</code>).`;
+    };
+
+    verifyAdminOtpBtn.onclick = () => {
+      if (adminOtpInput.value.trim() !== pendingAdminOtp) return toast("Invalid Admin OTP.", "error");
+      sessionStorage.setItem(SESSION_ADMIN_KEY, "true");
+      adminOtpStep.classList.add("hidden");
+      adminOtpInput.value = "";
+      loginModal.classList.add("hidden");
+      populateAdmin();
+      adminModal.classList.remove("hidden");
+      toast("Admin unlocked!");
+    };
+
+    logoutBtn.onclick = () => { sessionStorage.removeItem(SESSION_ADMIN_KEY); adminModal.classList.add("hidden"); };
+
+    document.querySelectorAll(".admin-nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".admin-nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(btn.dataset.panel).classList.remove("hidden");
+      };
+    });
+
+    function populateAdmin() {
+      cfgBrandName.value = config.brandName;
+      cfgAdminEmail.value = config.adminEmail;
+      cfgChannelId.value = config.channelId;
+      cfgPerPage.value = config.videosPerPage;
+      cfgAccent.value = config.theme.accent;
+      codeEditorCss.value = config.customCss || "";
+      codeEditorJs.value = config.customJs || "";
+      renderAdminAds();
+      renderAdminVideos();
+      renderAdminMessages();
+    }
+
+    addAdForm.onsubmit = (e) => {
+      e.preventDefault();
+      config.ads.unshift({ id: "ad-" + Date.now(), title: adTitle.value.trim(), slot: adSlot.value, url: adUrl.value.trim(), img: adImg.value.trim() });
+      saveConfig(); applyConfig(); renderAdminAds(); e.target.reset(); toast("Ad added!");
+    };
+
+    function renderAdminAds() {
+      adminAdsList.innerHTML = (config.ads || []).map((a, i) => `
+        <div class="admin-list-item"><div><strong>${a.title}</strong> <span style="font-size:12px;color:var(--text-secondary);">(${a.slot})</span></div>
+        <button class="btn btn-danger btn-sm" onclick="delAd(${i})">Delete</button></div>
+      `).join("") || "<p>No ads.</p>";
+    }
+    window.delAd = (i) => { config.ads.splice(i, 1); saveConfig(); applyConfig(); renderAdminAds(); };
+
+    applyCodeEditorBtn.onclick = () => {
+      config.customCss = codeEditorCss.value;
+      config.customJs = codeEditorJs.value;
+      saveConfig();
+      applyConfig();
+      try { if (config.customJs.trim()) new Function(config.customJs)(); toast("Live code applied!"); }
+      catch (err) { toast("JS error: " + err.message, "error"); }
+    };
+
+    addVideoForm.onsubmit = (e) => {
+      e.preventDefault();
+      const id = newVidId.value.trim();
+      config.manualVideos.unshift({ id, title: newVidTitle.value.trim(), category: newVidCat.value, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, date: new Date().toISOString() });
+      saveConfig(); renderVideos(); renderAdminVideos(); e.target.reset(); toast("Video added!");
+    };
+
+    function renderAdminVideos() {
+      adminVideosList.innerHTML = (config.manualVideos || []).map((v, i) => `
+        <div class="admin-list-item"><div><strong>${v.title}</strong> <span style="font-size:12px;color:var(--text-secondary);">(${v.id})</span></div>
+        <button class="btn btn-danger btn-sm" onclick="delVid(${i})">Delete</button></div>
+      `).join("") || "<p>No manual videos.</p>";
+    }
+    window.delVid = (i) => { config.manualVideos.splice(i, 1); saveConfig(); renderVideos(); renderAdminVideos(); };
+
+    function renderAdminMessages() {
+      const msgs = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]");
+      adminMessagesList.innerHTML = msgs.map(m => `
+        <div class="admin-list-item" style="flex-direction:column;align-items:flex-start;">
+          <strong>${m.name} • ${m.email} • WhatsApp: ${m.whatsapp}</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Address: ${m.address}</span>
+          <p style="font-size:13px;">${m.message}</p>
+        </div>
+      `).join("") || "<p>No messages.</p>";
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      adminUsersList.innerHTML = users.map(u => `<div class="admin-list-item"><span>${u.name} (${u.email})</span><span>${u.whatsapp}</span></div>`).join("") || "<p>No users.</p>";
+    }
+
+    saveAllBtn.onclick = () => {
+      config.brandName = cfgBrandName.value.trim() || "dollarwowhub";
+      config.adminEmail = cfgAdminEmail.value.trim() || DEFAULT_CONFIG.adminEmail;
+      config.channelId = cfgChannelId.value.trim() || DEFAULT_CONFIG.channelId;
+      config.videosPerPage = Math.max(1, Number(cfgPerPage.value) || 6);
+      config.theme.accent = cfgAccent.value;
+      saveConfig(); applyConfig(); toast("Saved & applied!");
+    };
+
+    restoreDefaultsBtn.onclick = () => {
+      config = structuredClone(DEFAULT_CONFIG);
+      saveConfig(); applyConfig(); populateAdmin(); toast("Restored defaults.");
+    };
+
+    videoSearch.addEventListener("input", e => { searchQuery = e.target.value; currentPage = 1; renderVideos(); });
+    syncNowBtn.onclick = () => syncYouTubeVideos(true);
+    hamburgerBtn.onclick = () => navLinks.classList.toggle("open");
+
+    renderCategories();
+    applyConfig();
+    syncYouTubeVideos(false);
+  </script>
+</body>
+</html>
