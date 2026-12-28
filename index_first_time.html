@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dollarwowhub | Official Gaming & Tech Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060608;
+      --bg-surface: #0e0e13;
+      --bg-card: #14141c;
+      --bg-elevated: #1c1c26;
+      --bg-glass: rgba(6, 6, 8, 0.88);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1b5;
+      --accent: #ff1e3c;
+      --accent-glow: rgba(255, 30, 60, 0.35);
+      --accent-soft: rgba(255, 30, 60, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --font-heading: 'Orbitron', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 30, 60, 0.06), transparent 35%),
+        var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(255, 30, 60, 0.35);
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent); animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text-primary);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 4px 22px var(--accent-glow);
+    }
+    .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 8px; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 74px; z-index: 1000;
+      background: var(--bg-glass); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 14px; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800;
+    }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7a0014);
+      display: grid; place-items: center; font-size: 16px; overflow: hidden; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.3rem; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .hamburger {
+      display: none; background: none; border: 1px solid var(--border);
+      color: #fff; font-size: 1.1rem; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    }
+
+    /* Ad Banners */
+    .ad-slot {
+      margin: 26px 0;
+      min-height: 164px;
+      background: linear-gradient(135deg, rgba(255,30,60,0.16), rgba(14,14,20,0.96));
+      border: 1px solid rgba(255,30,60,0.45);
+      border-radius: 16px; padding: 20px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 30, 60, 0.12);
+    }
+    .ad-slot-content { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 240px; }
+    .ad-slot img { width: 240px; height: 128px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,30,60,0.35); flex-shrink: 0; }
+    .ad-slot-title { font-size: 16px; font-weight: 700; display: block; margin-top: 6px; }
+    .ad-slot-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; display: block; }
+    @media (max-width: 640px) {
+      .ad-slot { flex-direction: column; align-items: flex-start; min-height: 190px; }
+      .ad-slot img { width: 100%; height: 155px; }
+    }
+    .ad-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero { padding: 118px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 900; line-height: 1.1; margin: 14px 0 16px; }
+    .hero h1 span { color: var(--accent); text-shadow: 0 0 28px var(--accent-glow); }
+    .hero p { font-size: 15px; color: var(--text-secondary); max-width: 560px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-card { background: var(--bg-card); border: 1px solid rgba(255, 30, 60, 0.3); border-radius: 18px; overflow: hidden; }
+    .hero-thumb { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; }
+    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: grid; place-items: center; cursor: pointer; }
+    .play-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 22px; color: #fff; }
+    .hero-card-meta { padding: 16px 20px; }
+
+    /* Stats */
+    .stats-section { padding: 16px 0 54px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+    .stat-card i { font-size: 1.6rem; color: var(--accent); margin-bottom: 8px; }
+    .stat-value { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; }
+    .stat-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; }
+
+    /* Videos */
+    .section { padding: 66px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .section-head h2 { font-family: var(--font-heading); font-size: clamp(1.45rem, 3vw, 2.1rem); text-transform: uppercase; }
+    .section-head h2 span { color: var(--accent); }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 400px; }
+    .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .search-box input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border); outline: none; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 20px; }
+    .video-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: 0.22s; }
+    .video-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .video-thumb { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .video-cat { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(6,6,8,0.85); border: 1px solid var(--border); }
+    .video-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .video-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+    .video-meta { margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
+
+    .pagination-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; }
+    .page-btn { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 700; cursor: pointer; }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* About & Contact */
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .about-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .social-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg-elevated); border: 1px solid var(--border); font-weight: 600; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); font-size: 13.5px; outline: none; }
+    .form-control:focus { border-color: var(--accent); }
+
+    footer { background: #040406; border-top: 1px solid var(--border); padding: 32px 0; margin-top: 36px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--text-secondary); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; position: relative; }
+    .modal-sm { max-width: 450px; padding: 26px; }
+    .modal-xl { max-width: 1160px; display: flex; flex-direction: column; }
+    .modal-close { position: absolute; top: 14px; right: 14px; z-index: 10; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.75); border: 1px solid var(--border); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+    .player-ratio { aspect-ratio: 16/9; width: 100%; background: #000; }
+    .player-ratio iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Admin Layout */
+    .admin-layout { display: grid; grid-template-columns: 235px 1fr; height: 72vh; min-height: 460px; }
+    .admin-sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
+    .admin-nav-btn { text-align: left; padding: 10px 13px; border-radius: 9px; background: transparent; border: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .admin-nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .admin-content { padding: 22px 26px; overflow-y: auto; height: 100%; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .admin-list-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .admin-footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--border); background: var(--bg-surface); }
+
+    .code-editor { width: 100%; min-height: 140px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; background: #050508; color: #93c5fd; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+
+    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; background: var(--bg-elevated); border: 1px solid var(--border); }
+    .toast.success { border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+    .toast.error { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact-grid, .admin-layout { grid-template-columns: 1fr; }
+      .admin-layout { height: auto; max-height: 76vh; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; background: var(--bg-surface); flex-direction: column; padding: 18px 20px; align-items: flex-start; gap: 12px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: inline-flex; }
+    }
+  </style>
+  <style id="customLiveCss"></style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-box" id="navLogo"><i class="fa-brands fa-youtube"></i></div>
+        <span id="navBrandName">dollarwowhub</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="followChannelBtn"><i class="fa-solid fa-user-plus"></i> <span id="followLabel">Follow</span></button>
+        <button class="btn btn-sm" id="openUserAuthBtn"><i class="fa-solid fa-user"></i> <span id="userAuthLabel">Sign Up / Login</span></button>
+        <a id="navSubBtn" href="https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <i class="fa-brands fa-youtube"></i> Subscribe
+        </a>
+        <button class="btn btn-sm" id="openAdminBtn"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge"><span class="pulse-dot"></span> <span id="heroBadge">Gaming &bull; Tech &bull; Entertainment</span></span>
+          <h1 id="heroTitle">Welcome to <span>dollarwowhub</span></h1>
+          <p id="heroSubtitle">High-octane gaming action, PUBG Mobile WOW map codes, live streams, tech breakdowns, and unforgettable highlights — automatically synced from YouTube.</p>
+          <div class="hero-cta">
+            <a href="#videos" class="btn btn-primary"><i class="fa-solid fa-play"></i> Watch Latest Videos</a>
+            <a id="heroChBtn" href="https://www.youtube.com/channel/UC30AkBtw5xNL9eRsEMNzZ2w" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-youtube"></i> Visit Channel</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-thumb">
+            <img id="featuredThumb" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000&q=80" alt="Featured Video" />
+            <div class="play-overlay" id="featuredPlayBtn">
+              <div class="play-circle"><i class="fa-solid fa-play"></i></div>
+            </div>
+          </div>
+          <div class="hero-card-meta">
+            <span class="badge">Latest Upload</span>
+            <h3 id="featuredTitle" style="margin-top:8px;">Syncing latest video from YouTube...</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Hero Thumbnail Ad Slot (hidden until Admin adds a 'top' ad) -->
+      <div class="container">
+        <div id="adSlotTop" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="stats-section">
+      <div class="container stats-grid" id="statsGrid"></div>
+    </section>
+
+    <!-- Videos + Pagination -->
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Latest <span>Uploads</span></h2>
+            <p style="color:var(--text-secondary); font-size:13.5px;">Automatically synced from YouTube (up to 123+ uploads) — newest uploads appear first.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12.5px; color:var(--text-secondary);" id="syncStatus">Ready</span>
+            <button class="btn btn-sm" id="syncNowBtn"><i class="fa-solid fa-rotate"></i> Sync YouTube</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="videoSearch" placeholder="Search videos by title..." />
+          </div>
+          <div class="filter-pills" id="categoryFilters"></div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="pagination-bar" id="paginationBar"></div>
+
+        <!-- Mid Ad Banner Slot (hidden until Admin adds a 'mid' ad) -->
+        <div id="adSlotMid" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>About <span>dollarwowhub</span></h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="panel-card">
+            <span class="badge">Creator Profile</span>
+            <h3 style="font-size:20px; margin:12px 0 10px;">Built for Gamers & Creators</h3>
+            <p id="aboutText" style="color:var(--text-secondary);"></p>
+          </div>
+          <div class="panel-card">
+            <span class="badge">Channel Highlights</span>
+            <ul class="about-list" id="aboutHighlights"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Connect & <span>Contact</span></h2></div>
+        </div>
+        <div class="contact-grid">
+          <div class="panel-card">
+            <h3 style="font-size:18px;">Official Social Channels</h3>
+            <p style="color:var(--text-secondary); font-size:13.5px; margin-top:6px;">Follow dollarwowhub across platforms.</p>
+            <div class="social-grid" id="socialGrid"></div>
+          </div>
+          <div class="panel-card">
+            <h3 style="font-size:18px; margin-bottom:14px;">Send a Message</h3>
+            <form id="contactForm">
+              <div class="form-group"><label>Your Name</label><input type="text" class="form-control" id="cName" required placeholder="Enter your name" /></div>
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Email Address</label><input type="email" class="form-control" id="cEmail" required placeholder="you@example.com" /></div>
+                <div class="form-group"><label>WhatsApp / Mobile Number</label><input type="tel" class="form-control" id="cWhatsapp" required placeholder="+92 300 0000000" /></div>
+              </div>
+              <div class="form-group"><label>Address</label><input type="text" class="form-control" id="cAddress" required placeholder="City, Area / Street Address" /></div>
+              <div class="form-group"><label>Message</label><textarea class="form-control" id="cMessage" rows="3" required placeholder="Write your message..."></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p id="footerText">&copy; 2026 dollarwowhub. All rights reserved.</p>
+      <p>Channel ID: <code style="color:var(--accent);" id="footerChannelId">UC30AkBtw5xNL9eRsEMNzZ2w</code></p>
+    </div>
+  </footer>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop hidden" id="videoModal">
+    <div class="modal">
+      <button class="modal-close" id="closeVideoModal">&times;</button>
+      <div class="player-ratio"><iframe id="playerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div style="padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="badge" id="playerCategory">Gameplay</span>
+          <h3 id="playerTitle" style="font-size:18px; margin:8px 0 4px;"></h3>
+          <p id="playerRewardInfo" style="font-size:13px; color:#a1a1b5;"></p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="claimWatchPointsBtn"><i class="fa-solid fa-check"></i> Record Watch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Sign Up / Login Modal -->
+  <div class="modal-backdrop hidden" id="userAuthModal">
+    <div class="modal modal-sm">
+      <button class="modal-close" id="closeUserAuthModal">&times;</button>
+      <div id="userLoggedInView" class="hidden">
+        <span class="badge">Member Account</span>
+        <h3 style="margin:12px 0 6px;" id="userProfileName"></h3>
+        <p style="font-size:13px; color:var(--text-secondary);" id="userProfileEmail"></p>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;" id="userProfileWa"></p>
+        <button class="btn btn-danger btn-sm" id="userLogoutBtn">Logout</button>
+      </div>
+
+      <div id="userAuthForms">
+        <div style="display:flex; gap:8px; margin-bottom:16px;">
+          <button class="pill active" id="tabUserSignup" type="button">Sign Up</button>
+          <button class="pill" id="tabUserLogin" type="button">Login</button>
+        </div>
+
+        <form id="userSignupForm">
+          <div class="form-group"><label>Full Name</label><input type="text" class="form-control" id="suName" required /></div>
+          <div class="form-group"><label>User Email</label><input type="email" class="form-control" id="suEmail" required /></div>
+          <div class="form-group"><label>WhatsApp / Mobile</label><input type="tel" class="form-control" id="suWhatsapp" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" class="form-control" id="suPass" required /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+
+        <form id="userLoginForm" class="hidden">
+          <div class="form-group"><label>User Email</label><input type="email" class="form-control" id="ulEmail" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" class="form-control" id="ulPass" required /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop hidden" id="loginModal">
+    <div class="modal modal-sm">
+      <button class="modal-close" id="closeLoginModal">&times;</button>
+      <span class="badge"><i class="fa-solid fa-lock"></i> Admin Access</span>
+      <h2 style="font-family:var(--font-heading); font-size:20px; margin:12px 0 6px;">Admin Login</h2>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">Enter your authorized admin credentials to continue.</p>
+      <form id="loginForm">
+        <div class="form-group"><label>Username</label><input type="text" class="form-control" id="loginUser" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" class="form-control" id="loginPass" required /></div>
+        <p id="loginError" style="color:#fca5a5; font-size:13px; margin-bottom:10px;" class="hidden"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin CMS Dashboard (Admin-only lists & points ledger) -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal modal-xl">
+      <button class="modal-close" id="closeAdminModal">&times;</button>
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <div style="font-family:var(--font-heading); font-size:13px; font-weight:800; color:var(--accent); padding:6px 12px 12px;">ADMIN CMS</div>
+          <button class="admin-nav-btn active" data-panel="panel-general"><i class="fa-solid fa-sliders"></i> General & Points</button>
+          <button class="admin-nav-btn" data-panel="panel-socials"><i class="fa-solid fa-share-nodes"></i> Social Links</button>
+          <button class="admin-nav-btn" data-panel="panel-ads"><i class="fa-solid fa-rectangle-ad"></i> Ads System</button>
+          <button class="admin-nav-btn" data-panel="panel-videos"><i class="fa-brands fa-youtube"></i> Videos & WOW Maps</button>
+          <button class="admin-nav-btn" data-panel="panel-users"><i class="fa-solid fa-users-gear"></i> Signups & Followers</button>
+          <button class="admin-nav-btn" data-panel="panel-code"><i class="fa-solid fa-code"></i> Live Code Editor</button>
+        </aside>
+
+        <div class="admin-content">
+          <div class="admin-panel" id="panel-general">
+            <h3>General, Branding & Watch Points (Admin Only)</h3>
+            <div class="admin-grid-2">
+              <div class="form-group"><label>Brand Name</label><input type="text" class="form-control" id="cfgBrandName" /></div>
+              <div class="form-group"><label>Channel ID</label><input type="text" class="form-control" id="cfgChannelId" /></div>
+              <div class="form-group"><label>Points Per Video Watch</label><input type="number" min="1" max="1000" class="form-control" id="cfgPointsPerVideo" /></div>
+              <div class="form-group"><label>Videos Per Page</label><input type="number" min="1" max="24" class="form-control" id="cfgPerPage" /></div>
+            </div>
+            <div class="form-group"><label>Accent Color</label><input type="color" class="form-control" id="cfgAccent" style="height:44px; padding:4px;" /></div>
+            <div class="admin-list-item" style="margin-top:14px;">
+              <div><strong>Guest Watch Points Pool</strong><div style="font-size:12px;color:var(--text-secondary);">Tracked strictly inside Admin</div></div>
+              <strong style="color:#fde047;" id="adminGuestPointsVal">0 pts</strong>
+            </div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-socials">
+            <h3>Social Links Editor (Discord, WhatsApp, YouTube, etc.)</h3>
+            <div id="adminSocialsEditor"></div>
+            <button type="button" class="btn btn-sm" id="addSocialRowBtn" style="margin-top:8px;"><i class="fa-solid fa-plus"></i> Add Social Link</button>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-ads">
+            <h3>Ads System Manager (Thumbnail Banner)</h3>
+            <form id="addAdForm" style="background:var(--bg-surface); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:16px;">
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Ad Title</label><input type="text" class="form-control" id="adTitle" required placeholder="Sponsor / Gaming Deal" /></div>
+                <div class="form-group">
+                  <label>Placement</label>
+                  <select class="form-control" id="adSlot">
+                    <option value="top">Top Hero Thumbnail Banner</option>
+                    <option value="mid">Mid Videos Banner</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Target URL</label><input type="url" class="form-control" id="adUrl" required placeholder="https://..." /></div>
+                <div class="form-group"><label>Thumbnail Image URL</label><input type="url" class="form-control" id="adImg" placeholder="https://..." /></div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="form-group"><label>Upload Thumbnail Image (File)</label><input type="file" accept="image/*" class="form-control" id="adImgFile" /></div>
+                <div class="form-group"><label>Live Thumbnail Preview</label><div id="adImgPreview" style="height:64px;border-radius:10px;border:1px dashed var(--border);display:grid;place-items:center;overflow:hidden;background:#08080c;font-size:12px;color:var(--text-secondary);">No thumbnail selected</div></div>
+              </div>
+              <div class="form-group"><label>Short Description / Offer Text (optional)</label><input type="text" class="form-control" id="adSub" placeholder="Exclusive map codes, custom rooms & gaming gear" /></div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Ad</button>
+            </form>
+            <div id="adminAdsList"></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-videos">
+            <h3>Add Video / WOW Map (Target Feed: <span id="adminTargetCount">123</span>)</h3>
+            <form id="addVideoForm" style="background:var(--bg-surface); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+              <div class="admin-grid-2">
+                <div class="form-group"><label>YouTube Video ID</label><input type="text" class="form-control" id="newVidId" required /></div>
+                <div class="form-group"><label>Category</label><select class="form-control" id="newVidCat"><option>Gameplay</option><option>WOW Maps</option><option>Live</option><option>Tutorials</option></select></div>
+              </div>
+              <div class="form-group"><label>Title</label><input type="text" class="form-control" id="newVidTitle" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm">Add Video</button>
+            </form>
+            <div style="background:var(--bg-surface); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <strong>Bulk Catalog Import (JSON Array or YouTube IDs / Lines)</strong>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-sm" id="exportCatalogBtn">Export Catalog JSON</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="importCatalogBtn">Import & Merge (123+)</button>
+                </div>
+              </div>
+              <textarea id="bulkCatalogInput" class="code-editor" style="min-height:95px;" placeholder='Paste JSON array [{"id":"...","title":"...","category":"WOW Maps"}] or one video per line: videoId | category | title'></textarea>
+            </div>
+            <div id="adminVideosList"></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-users">
+            <div class="admin-grid-2" style="align-items:start;">
+              <div>
+                <h3>Signed-Up Users & Points (Admin Only)</h3>
+                <div id="adminSignupsList"></div>
+              </div>
+              <div>
+                <h3>Followers List (Admin Only)</h3>
+                <div id="adminFollowersList"></div>
+              </div>
+            </div>
+            <h3 style="margin-top:20px;">Contact Messages</h3>
+            <div id="adminMessagesList"></div>
+          </div>
+
+          <div class="admin-panel hidden" id="panel-code">
+            <h3>Live Website Code Editor (CSS & JS)</h3>
+            <div class="form-group"><label>Custom CSS</label><textarea id="codeEditorCss" class="code-editor"></textarea></div>
+            <div class="form-group"><label>Custom JS</label><textarea id="codeEditorJs" class="code-editor"></textarea></div>
+            <button type="button" class="btn btn-primary btn-sm" id="applyCodeEditorBtn"><i class="fa-solid fa-play"></i> Apply Live Code</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-footer-bar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" id="restoreDefaultsBtn">Restore Defaults</button>
+          <button class="btn btn-sm" id="logoutBtn">Logout</button>
+        </div>
+        <button class="btn btn-primary" id="saveAllBtn"><i class="fa-solid fa-floppy-disk"></i> Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Waiting / Welcome Overlay -->
+  <div class="modal-backdrop hidden" id="firstTimeModal">
+    <div class="modal modal-sm" style="text-align:center; padding:32px 26px;">
+      <span class="badge"><span class="pulse-dot"></span> First Time Here</span>
+      <h2 style="font-family:var(--font-heading); font-size:22px; margin:14px 0 8px;">Waiting for You at <span>dollarwowhub</span></h2>
+      <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:20px;">
+        Syncing your latest PUBG Mobile WOW Maps, tutorials, and gaming highlights. Ready when you are!
+      </p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="enterSiteBtn"><i class="fa-solid fa-play"></i> Enter Hub</button>
+        <a href="#videos" class="btn" id="jumpVideosBtn">Browse Videos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+const CATALOG_DRAFTS_123 = [{"title": "How to Create Custom Timer Device Using UI Editor Visual Programming | PUBG Mobile WOW Map Tutorial", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "How to Create for the WOW April Fools Contest 2026 | PUBG Mobile WOW Map Full Guide", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "How to Create Custom Monster Health Bar PUBG Mobile WOW Map | UI Editor Visual Programming", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "How to Create for the WOW 3rd Anniversary Contest 2026 | PUBG Mobile WOW Map Full Guide", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "How to Create for WOW March Creation Contest 2026 | PUBG Mobile WOW Map Guide", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "How to Create Teleport Intro Player Teleport Using UI Control and Visual Programming PUBGM WOW Map", "category": "WOW Maps", "source": "image_0a69fb.jpg"}, {"title": "Why I Haven't Been Uploading Videos | Personal Update", "category": "Gameplay", "source": "image_7eff85.jpg"}, {"title": "How to Create Color Matching Mini-Game in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_7eff85.jpg"}, {"title": "How to Give & Remove Guns When Players Jump and Land PUBG Mobile WOW Map Visual Programming", "category": "WOW Maps", "source": "image_7eff85.jpg"}, {"title": "How to Show Player Recall System in PUBG Mobile WOW Map | UI Editor + Visual Programming Tutorial", "category": "WOW Maps", "source": "image_7eff85.jpg"}, {"title": "How to Create for WOW February Creation Contest 2026 | PUBG Mobile WOW Map Full Guide", "category": "WOW Maps", "source": "image_7eff85.jpg"}, {"title": "How to Create for the WOW Spring Celebration Creation Contest | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_7eff85.jpg"}, {"title": "How to Create for WOW Chicken Dinner Bowl Creation Contest | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "How to Create for WOW January Creation Contest 2026 | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "How to Create for WOW Sports Meet 2025 | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "How to Create for WOW Sports Meet 2025 | PUBG Mobile WOW Map Event Guide (Alt)", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "How to Create for WOW January Creation Contest 2026 | PUBG Mobile WOW Map Event Guide (Alt)", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "Master the WOW Gameplay Creation Contest 2025", "category": "WOW Maps", "source": "image_262eb7.jpg"}, {"title": "Beware of New PUBG Mobile Account Scams: E-Sport Claims Warning! @RomeoGamingYT", "category": "Gameplay", "source": "image_dd160d.jpg"}, {"title": "How to Add New Item Boxes in PUBG Mobile WOW Visual Programming Tutorial", "category": "WOW Maps", "source": "image_dd160d.jpg"}, {"title": "How to Create a Mini-Game with Object Movement in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_dd160d.jpg"}, {"title": "How to Create New Companion Location in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_dd160d.jpg"}, {"title": "How to Create for WOW December Creation Contest 2025 | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_dd160d.jpg"}, {"title": "How to Add New Companion in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_dd160d.jpg"}, {"title": "How to Create Aim Training Target System in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_adcb29.jpg"}, {"title": "How to Create a Progress Bar in Parkour Using Visual Programming | PUBG Mobile WOW Map Guide", "category": "WOW Maps", "source": "image_adcb29.jpg"}, {"title": "How to Join My Discord Server | Visual Programming & WOW Map Resources Guide", "category": "Tutorials", "source": "image_adcb29.jpg"}, {"title": "How to Create for November Contest | PUBG Mobile WOW Map Event Guide", "category": "WOW Maps", "source": "image_adcb29.jpg"}, {"title": "How to Create PUBG Mobile Mini-Game with Warning Messages | Visual Programming + UI Editor Tutorial", "category": "WOW Maps", "source": "image_adcb29.jpg"}, {"title": "How to Make Player Emote System Using Visual Programming in PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_adcb29.jpg"}, {"title": "PUBG Mobile WOW Map Event Arctic | Theme Rules Explained | November Contest Creation Guide", "category": "WOW Maps", "source": "image_eb76ab.jpg"}, {"title": "How to Make a Progress Bar for Each Team Using UI Editor in PUBG Mobile WOW", "category": "WOW Maps", "source": "image_eb76ab.jpg"}, {"title": "WOW Map 0.1.0 Update: New Features & Improvements Explained | PUBG Mobile Guide", "category": "Tutorials", "source": "image_eb76ab.jpg"}, {"title": "How to Make Doors Open and Close Using UI Editor and Visual Programming in PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_eb76ab.jpg"}, {"title": "How to Make a Prone Button Using UI Editor and Visual Programming in PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_eb76ab.jpg"}, {"title": "How to Teleport Players Using UI Editor and Visual Programming in PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_eb76ab.jpg"}, {"title": "How to Make a PUBG Mobile Mini-Game Using Visual Programming | WOW Map Tutorial", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Make Camera Shake Effect in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Make a PUBG Mobile Mini-Game Using Visual Programming and UI Editor | WOW Map Tutorial", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Create PUBG Mobile WOW Map | Color Jump Visual Programming Guide", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Auto Re-Spawn in Car on PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Make a PUBG Mobile WOW Map with Visual Programming | Entry Speed Dynamics Tutorial", "category": "WOW Maps", "source": "image_0d4445.jpg"}, {"title": "How to Join WOW 1.0 Global Creation Fest Contest in PUBG Mobile | Full Rules & Stages Explained", "category": "WOW Maps", "source": "image_ccd79d.jpg"}, {"title": "How to Make Chat Bubble Settings in PUBG Mobile Story Mode | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_ccd79d.jpg"}, {"title": "PUBG Mobile Event Map: Dying Light Collaboration Contest 2025 | Best Zombies & Theme Guide", "category": "WOW Maps", "source": "image_ccd79d.jpg"}, {"title": "How to Fill Bank Details for PUBG Mobile Insight Program | Step-by-Step Guide 2025", "category": "Tutorials", "source": "image_ccd79d.jpg"}, {"title": "How to Join Dying Light Collaboration Contest 2025 | PUBG Mobile WOW Map Complete Guide & Rewards", "category": "WOW Maps", "source": "image_ccd79d.jpg"}, {"title": "Best WOW Map Designs in PUBG Mobile | Creative Ideas & Pro Tips", "category": "WOW Maps", "source": "image_ccd79d.jpg"}, {"title": "PUBG Mobile WOW Map: How to Provide Guns to Players | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_641e85.jpg"}, {"title": "How to Boost PUBG Mobile Players in Your WOW Map (2025 Guide)", "category": "WOW Maps", "source": "image_641e85.jpg"}, {"title": "How to Complete WOW Missions in PUBG Mobile | Earn Free Vouchers Easily", "category": "Tutorials", "source": "image_641e85.jpg"}, {"title": "Good News! Everyone Can Become a WOW Creator Now | PUBG Mobile 2025 Guide", "category": "Tutorials", "source": "image_641e85.jpg"}, {"title": "October Creation Contest | How to Make a Contest Map | PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_641e85.jpg"}, {"title": "How to Create a WOW Map for October Creation Contest | PUBG Mobile Step-by-Step Tutorial", "category": "WOW Maps", "source": "image_641e85.jpg"}, {"title": "How to Make Red & Blue Pickup System Using Visual Programming | PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_1d9340.jpg"}, {"title": "PUBG Mobile WOW x Skibidi Toilet | Health System Explained with UI Editor & Visual Programming", "category": "WOW Maps", "source": "image_1d9340.jpg"}, {"title": "How to Make a Q&A WOW Map in PUBG Mobile Using UI Editor + Visual Programming", "category": "WOW Maps", "source": "image_1d9340.jpg"}, {"title": "PUBG Mobile WOW Pass - Worth Buying or Not? Full Review, Rewards & Value Guide", "category": "Tutorials", "source": "image_1d9340.jpg"}, {"title": "PUBG Mobile WOW Map | How to Add Yellow Background Behind Every Gun M4 Glacier, UMP45 & More", "category": "WOW Maps", "source": "image_1d9340.jpg"}, {"title": "How to Viral Your WOW Maps in PUBG Mobile | Submit & Level Up Guide 2025", "category": "Tutorials", "source": "image_1d9340.jpg"}, {"title": "How to Create WOW Skibidi Toilet Map in PUBG Mobile | Step-by-Step Tutorial", "category": "WOW Maps", "source": "image_2fd88c.jpg"}, {"title": "PUBG Mobile WOW Map Tutorial Day 2 | Visual Programming + UI Editor | Unlock Skills Per Kill", "category": "WOW Maps", "source": "image_2fd88c.jpg"}, {"title": "PUBG Mobile WOW Map Tutorial Day 1 | Visual Programming + UI Editor Guide | Unlock Skills Per Kill", "category": "WOW Maps", "source": "image_2fd88c.jpg"}, {"title": "How to Make a Crocodile Tooth Breaking Map in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_2fd88c.jpg"}, {"title": "How to Submit Your WOW Map in Event | PUBG Mobile Custom Map Tutorial", "category": "Tutorials", "source": "image_2fd88c.jpg"}, {"title": "How to Create 1v1 Jegal Map in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_2fd88c.jpg"}, {"title": "How to Create Password System in PUBG Mobile WOW Map | UI Editor + Visual Programming Tutorial", "category": "WOW Maps", "source": "image_b11d61.jpg"}, {"title": "How to Make Custom Kill Counter Display in PUBG TDM Visual Programming + UI", "category": "WOW Maps", "source": "image_b11d61.jpg"}, {"title": "How to Create Message Intro in PUBG Mobile WOW Map | UI Editor + Visual Programming Tutorial", "category": "WOW Maps", "source": "image_b11d61.jpg"}, {"title": "How to Make WOW 1v1 Creation Contest Map 2025 | PUBG Mobile Step-by-Step Guide", "category": "WOW Maps", "source": "image_b11d61.jpg"}, {"title": "PUBG Mobile WOW Map Help | Join Discord Server for Tutorials & Support", "category": "Tutorials", "source": "image_b11d61.jpg"}, {"title": "How to Make Custom Timer Device in PUBG Mobile WOW Map | Visual Programming + UI Editor Tutorial", "category": "WOW Maps", "source": "image_b11d61.jpg"}, {"title": "How to Create WOW Map Day 1 | PUBG Mobile Beginner Guide to Start Your First Map", "category": "WOW Maps", "source": "image_9b9521.jpg"}, {"title": "How to Make WOW Map in Erangel Round Match | PUBG Mobile Round Match Tutorial", "category": "WOW Maps", "source": "image_9b9521.jpg"}, {"title": "How to Make Kill Progress Bar in PUBG Mobile WOW Map | Visual Programming + UI Editor 2025", "category": "WOW Maps", "source": "image_9b9521.jpg"}, {"title": "How to Join PUBG Mobile WOW Map Discord Server | Step-by-Step Guide", "category": "Tutorials", "source": "image_9b9521.jpg"}, {"title": "Fix PUBG Mobile Keymapping & Mouse Lock Issue in Gameloop | 100% Working Fix (2025 Update 4.0)", "category": "Tutorials", "source": "image_9b9521.jpg"}, {"title": "How to Change Colour Ink Blaster Gun PUBG Mobile WOW Map", "category": "WOW Maps", "source": "image_9b9521.jpg"}, {"title": "How to Make 1v1 Setting Without Room Card in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_50fe6d.jpg"}, {"title": "How to Use UI Editor + Visual Programming in WOW Maps of PUBG Mobile", "category": "WOW Maps", "source": "image_50fe6d.jpg"}, {"title": "How to Set Auto Revive 1v2 Using Visual Programming | PUBG Mobile WOW Map Complete Settings Tutorial", "category": "WOW Maps", "source": "image_50fe6d.jpg"}, {"title": "How to Apply for WOW Creator in PUBG Mobile | Step-by-Step Guide", "category": "Tutorials", "source": "image_50fe6d.jpg"}, {"title": "How to Use Visual Programming Day 1 in PUBG Mobile WOW Map | Beginner Complete Guide", "category": "WOW Maps", "source": "image_50fe6d.jpg"}, {"title": "How to Make 4v4 No Room Card in PUBG Mobile WOW Map | Visual Programming Tutorial", "category": "WOW Maps", "source": "image_50fe6d.jpg"}, {"title": "How to Change Weather in Visual Programming | PUBG Mobile WOW Map Tutorial", "category": "WOW Maps", "source": "image_e3516b.jpg"}, {"title": "How to Make 4v4 No Room Card in Visual Programming | PUBG Mobile WOW", "category": "WOW Maps", "source": "image_e3516b.jpg"}, {"title": "How to Make Bot Device in Visual Programming | PUBG Mobile WOW Map Tutorial", "category": "WOW Maps", "source": "image_e3516b.jpg"}, {"title": "How to Make Gun Game in Visual Programming | PUBG Mobile WOW Map Tutorial", "category": "WOW Maps", "source": "image_e3516b.jpg"}, {"title": "How to Create WOW 1v1, 1v2, 3v3, 4v4 Modes in PUBG Mobile | Complete WOW Map Tutorial", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Make WOW Map in Erangel Round Match", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Make Gun Game Setting in PUBG Mobile WOW Map | Complete Tutorial", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Make 1v1, 1v2 & 2v2 WOW Map | No Room", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Destroy Buildings in PUBG Mobile WOW Map | Complete Tutorial", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Apply Teleport Device in PUBG Mobile WOW", "category": "WOW Maps", "source": "image_2f696e.jpg"}, {"title": "How to Make WOW Map in Erangel Round Match | PUBG Mobile Tutorial", "category": "WOW Maps", "source": "image_a0d3b7.jpg"}, {"title": "How to Apply Zone Device in PUBG Mobile WOW Map | Complete Tutorial", "category": "WOW Maps", "source": "image_a0d3b7.jpg"}, {"title": "How to Make 1v1, 1v2 & 2v2 WOW Map | No Room Card System in PUBG Mobile", "category": "WOW Maps", "source": "image_a0d3b7.jpg"}, {"title": "How to Create WOW Map Without Room Card in PUBG Mobile | Complete Tutorial", "category": "WOW Maps", "source": "image_a0d3b7.jpg"}, {"title": "How to Apply Teleport Device in PUBG Mobile WOW Map | Complete Tutorial", "category": "WOW Maps", "source": "image_a0d3b7.jpg"}];
+    const STORAGE_KEY = "dollarwowhub_cms_v6";
+    const MESSAGES_KEY = "dollarwowhub_msgs_v5";
+    const USERS_KEY = "dollarwowhub_users_v5";
+    const FOLLOWERS_KEY = "dollarwowhub_followers_v5";
+    const SESSION_USER_KEY = "dollarwowhub_user_auth_v5";
+    const SESSION_ADMIN_KEY = "dollarwowhub_admin_auth_v5";
+
+    const EXPECTED_USER_HASH = "0452281ff30a20513b36a1ef5b379031631708d551ae1f564ac3c7e71dae4464";
+    const EXPECTED_PASS_HASH = "e419d38819082e42862f023088c9834d4ff1927296a2496bec3ed5c90f671a92";
+
+    const DEFAULT_CONFIG = {
+      brandName: "dollarwowhub",
+      channelId: "UC30AkBtw5xNL9eRsEMNzZ2w",
+      totalExpectedVideos: 123,
+      pointsPerVideo: 10,
+      videosPerPage: 6,
+      theme: { accent: "#ff1e3c" },
+      hero: {
+        badge: "Gaming • Tech • Entertainment",
+        title: "Welcome to *dollarwowhub*",
+        subtitle: "High-octane gaming action, PUBG Mobile WOW map codes, live streams, tech breakdowns, and unforgettable highlights."
+      },
+      about: {
+        text: "Welcome to dollarwowhub. Daily gaming highlights, WOW map codes, and community events.",
+        highlights: ["Daily PUBG Mobile & WOW Map Code drops", "Live tournament streams", "Auto-synced YouTube catalog"]
+      },
+      stats: [
+        { icon: "fa-solid fa-video", label: "Total Videos", value: "123" },
+        { icon: "fa-solid fa-users", label: "Subscribers", value: "1K+" },
+        { icon: "fa-solid fa-eye", label: "Channel Views", value: "96,000+" },
+        { icon: "fa-solid fa-location-dot", label: "Region", value: "Pakistan" }
+      ],
+      socials: [
+        { name: "YouTube (@DollarWOWHub)", icon: "fa-brands fa-youtube", url: "https://www.youtube.com/@DollarWOWHub" },
+        { name: "Facebook", icon: "fa-brands fa-facebook", url: "https://facebook.com/profile.php?id=61587887867026" },
+        { name: "Instagram", icon: "fa-brands fa-instagram", url: "https://instagram.com/dollarwowhub2026" },
+        { name: "Twitch", icon: "fa-brands fa-twitch", url: "https://twitch.tv/dollarwowhub" },
+        { name: "TikTok", icon: "fa-brands fa-tiktok", url: "https://tiktok.com/@dollarwowhub0" }
+      ],
+      ads: [],
+      customCss: "",
+      customJs: "",
+      manualVideos: []
+    };
+
+    let config = loadConfig();
+    let syncedVideos = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let currentPage = 1;
+    let activeVideo = null;
+
+    function loadConfig() {
+      try { return { ...DEFAULT_CONFIG, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return structuredClone(DEFAULT_CONFIG); }
+    }
+    function saveConfig() { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function toast(msg, type = "success") {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      document.getElementById("toastWrap").appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function getCurrentUser() {
+      try { return JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || "null"); }
+      catch { return null; }
+    }
+
+    function addUserPoints(pts) {
+      const current = getCurrentUser();
+      if (current) {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        const idx = users.findIndex(x => x.email.toLowerCase() === current.email.toLowerCase());
+        if (idx >= 0) {
+          users[idx].points = Number(users[idx].points || 0) + pts;
+          localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+      } else {
+        const prev = Number(localStorage.getItem("dollarwowhub_guest_pts_v5") || 0);
+        localStorage.setItem("dollarwowhub_guest_pts_v5", String(prev + pts));
+      }
+      if (sessionStorage.getItem(SESSION_ADMIN_KEY) === "true") {
+        renderAdminUsersAndFollowers();
+      }
+    }
+
+    function applyConfig() {
+      document.documentElement.style.setProperty("--accent", config.theme.accent);
+      document.getElementById("navBrandName").textContent = config.brandName;
+      document.getElementById("footerChannelId").textContent = config.channelId;
+      document.getElementById("heroBadge").textContent = config.hero.badge;
+      document.getElementById("heroTitle").innerHTML = config.hero.title.replace(/\*(.+?)\*/g, "<span>$1</span>");
+      document.getElementById("heroSubtitle").textContent = config.hero.subtitle;
+      document.getElementById("aboutText").textContent = config.about.text;
+      document.getElementById("aboutHighlights").innerHTML = config.about.highlights.map(h => `<li><i class="fa-solid fa-bolt" style="color:var(--accent);"></i> ${h}</li>`).join("");
+      document.getElementById("statsGrid").innerHTML = config.stats.map(s => `<div class="stat-card"><i class="${s.icon}"></i><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`).join("");
+      document.getElementById("socialGrid").innerHTML = (config.socials || []).map(s => `<a class="social-card" href="${s.url}" target="_blank" rel="noopener"><i class="${s.icon || 'fa-solid fa-link'}"></i> ${s.name}</a>`).join("");
+      document.getElementById("customLiveCss").textContent = config.customCss || "";
+
+      renderAdSlot("top", "adSlotTop");
+      renderAdSlot("mid", "adSlotMid");
+      renderUserHeaderState();
+      renderVideos();
+    }
+
+    function renderAdSlot(slot, elId) {
+      const el = document.getElementById(elId);
+      const ad = (config.ads || []).find(a => a.slot === slot);
+      if (!ad) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+      el.className = "ad-slot";
+      el.innerHTML = `
+        <div class="ad-slot-content">
+          ${ad.img ? `<img src="${ad.img}" alt="${ad.title}" />` : ""}
+          <div>
+            <span class="ad-tag">Sponsored Thumbnail Ad</span>
+            <strong class="ad-slot-title">${ad.title}</strong>
+            <span class="ad-slot-sub">${ad.sub || "Official partner spotlight — tap to explore."}</span>
+          </div>
+        </div>
+        <a href="${ad.url}" target="_blank" rel="noopener" class="btn btn-primary">Open Sponsor <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      `;
+    }
+
+    function inferCategory(title) {
+      const t = (title || "").toLowerCase();
+      if (t.includes("wow") || t.includes("map")) return "WOW Maps";
+      if (t.includes("live") || t.includes("stream")) return "Live";
+      if (t.includes("tutorial") || t.includes("how to") || t.includes("guide")) return "Tutorials";
+      return "Gameplay";
+    }
+
+    async function syncYouTubeVideos(showToast = false) {
+      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${config.channelId}`;
+      const proxies = [
+        `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`
+      ];
+
+      let parsed = [];
+      for (const url of proxies) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (url.includes("rss2json")) {
+            const data = JSON.parse(text);
+            if (data.status === "ok" && Array.isArray(data.items)) {
+              parsed = data.items.map(item => {
+                const m = (item.guid || item.link || "").match(/(?:yt:video:|v=)([a-zA-Z0-9_-]{11})/);
+                const id = m ? m[1] : "";
+                const title = item.title || "Video";
+                return { id, title, category: inferCategory(title), date: item.pubDate || new Date().toISOString(), thumb: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "" };
+              }).filter(v => v.id);
+            }
+          } else {
+            const doc = new DOMParser().parseFromString(text, "text/xml");
+            const entries = Array.from(doc.querySelectorAll("entry"));
+            parsed = entries.map(entry => {
+              const vidEl = entry.getElementsByTagName("yt:videoId")[0];
+              const id = vidEl ? vidEl.textContent.trim() : "";
+              const title = entry.getElementsByTagName("title")[0]?.textContent?.trim() || "Video";
+              const date = entry.getElementsByTagName("published")[0]?.textContent?.trim() || new Date().toISOString();
+              return { id, title, category: inferCategory(title), date, thumb: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "" };
+            }).filter(v => v.id);
+          }
+          if (parsed.length) break;
+        } catch {}
+      }
+
+      if (parsed.length) {
+        syncedVideos = parsed;
+        const expected = Number(config.totalExpectedVideos) || 123;
+        const totalCount = getAllVideos().length;
+        document.getElementById("syncStatus").textContent = `Showing ${totalCount} videos (RSS: ${syncedVideos.length}, Target: ${expected})`;
+        if (showToast) toast(`Synced ${syncedVideos.length} videos from YouTube RSS`);
+      } else {
+        document.getElementById("syncStatus").textContent = "RSS limit / Offline (showing saved & manual videos)";
+      }
+      renderVideos();
+    }
+
+    function getAllVideos() {
+      const map = new Map();
+      syncedVideos.forEach(v => map.set(v.id, v));
+      (config.manualVideos || []).forEach(v => map.set(v.id, v));
+      return Array.from(map.values()).sort((a, b) => new Date(b.date) - new Date(a.date));
+    }
+
+    function renderCategories() {
+      const cats = ["All", "Gameplay", "WOW Maps", "Live", "Tutorials"];
+      document.getElementById("categoryFilters").innerHTML = cats.map(c => `<button class="pill ${activeCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      document.querySelectorAll("#categoryFilters .pill").forEach(b => b.onclick = () => { activeCategory = b.dataset.cat; currentPage = 1; renderCategories(); renderVideos(); });
+    }
+
+    function renderVideos() {
+      const all = getAllVideos();
+      if (all.length) {
+        document.getElementById("featuredThumb").src = all[0].thumb;
+        document.getElementById("featuredTitle").textContent = all[0].title;
+        document.getElementById("featuredPlayBtn").onclick = () => openPlayer(all[0]);
+      }
+      const filtered = all.filter(v => (activeCategory === "All" || v.category === activeCategory) && (!searchQuery || v.title.toLowerCase().includes(searchQuery.toLowerCase())));
+      const perPage = Math.max(1, Number(config.videosPerPage) || 6);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const items = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+      document.getElementById("videoGrid").innerHTML = items.map(v => `
+        <article class="video-card" data-id="${v.id}">
+          <div class="video-thumb">
+            <img src="${v.thumb}" alt="${v.title}" loading="lazy" />
+            <span class="video-cat">${v.category}</span>
+          </div>
+          <div class="video-body"><h3 class="video-title">${v.title}</h3><div class="video-meta"><span>YouTube</span><span style="color:var(--accent);font-weight:600;">Watch</span></div></div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".video-card").forEach(c => c.onclick = () => { const v = all.find(x => x.id === c.dataset.id); if (v) openPlayer(v); });
+      document.getElementById("paginationBar").innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1)
+        .map(p => `<button class="page-btn ${p === currentPage ? "active" : ""}" data-p="${p}">${p}</button>`).join("");
+      document.querySelectorAll("#paginationBar .page-btn").forEach(b => b.onclick = () => { currentPage = Number(b.dataset.p); renderVideos(); });
+    }
+
+    function openPlayer(v) {
+      activeVideo = v;
+      document.getElementById("playerIframe").src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+      document.getElementById("playerTitle").textContent = v.title;
+      document.getElementById("playerCategory").textContent = v.category;
+      document.getElementById("playerRewardInfo").textContent = "Watch recorded for member activity.";
+      document.getElementById("videoModal").classList.remove("hidden");
+    }
+    document.getElementById("closeVideoModal").onclick = () => { document.getElementById("playerIframe").src = ""; document.getElementById("videoModal").classList.add("hidden"); };
+
+    document.getElementById("claimWatchPointsBtn").onclick = () => {
+      if (!activeVideo) return;
+      const claimedKey = `dollarwowhub_claimed_v5_${activeVideo.id}`;
+      if (localStorage.getItem(claimedKey)) return toast("Already recorded for this video.", "error");
+      const pts = Number(config.pointsPerVideo) || 10;
+      localStorage.setItem(claimedKey, "1");
+      addUserPoints(pts);
+      toast("Watch recorded!");
+    };
+
+    followChannelBtn.onclick = () => {
+      const u = getCurrentUser();
+      const followers = JSON.parse(localStorage.getItem(FOLLOWERS_KEY) || "[]");
+      const entry = u ? { name: u.name, email: u.email, date: new Date().toISOString() } : { name: "Guest Follower", email: "guest@local", date: new Date().toISOString() };
+      if (!followers.some(f => f.email === entry.email)) {
+        followers.unshift(entry);
+        localStorage.setItem(FOLLOWERS_KEY, JSON.stringify(followers));
+      }
+      followLabel.textContent = "Following";
+      toast("Followed dollarwowhub!");
+    };
+
+    document.getElementById("contactForm").onsubmit = (e) => {
+      e.preventDefault();
+      const msgs = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]");
+      msgs.unshift({
+        name: cName.value.trim(),
+        email: cEmail.value.trim(),
+        whatsapp: cWhatsapp.value.trim(),
+        address: cAddress.value.trim(),
+        message: cMessage.value.trim(),
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(MESSAGES_KEY, JSON.stringify(msgs));
+      e.target.reset();
+      toast("Message sent!");
+    };
+
+    function renderUserHeaderState() {
+      const u = getCurrentUser();
+      document.getElementById("userAuthLabel").textContent = u ? u.name : "Sign Up / Login";
+      document.getElementById("userLoggedInView").classList.toggle("hidden", !u);
+      document.getElementById("userAuthForms").classList.toggle("hidden", !!u);
+      if (u) {
+        userProfileName.textContent = u.name;
+        userProfileEmail.textContent = `Email: ${u.email}`;
+        userProfileWa.textContent = `WhatsApp: ${u.whatsapp}`;
+      }
+    }
+
+    openUserAuthBtn.onclick = () => { renderUserHeaderState(); userAuthModal.classList.remove("hidden"); };
+    closeUserAuthModal.onclick = () => userAuthModal.classList.add("hidden");
+    tabUserSignup.onclick = () => { tabUserSignup.classList.add("active"); tabUserLogin.classList.remove("active"); userSignupForm.classList.remove("hidden"); userLoginForm.classList.add("hidden"); };
+    tabUserLogin.onclick = () => { tabUserLogin.classList.add("active"); tabUserSignup.classList.remove("active"); userLoginForm.classList.remove("hidden"); userSignupForm.classList.add("hidden"); };
+
+    userSignupForm.onsubmit = (e) => {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      const record = { name: suName.value.trim(), email: suEmail.value.trim(), whatsapp: suWhatsapp.value.trim(), pass: suPass.value, points: 0, date: new Date().toISOString() };
+      const existingIdx = users.findIndex(x => x.email.toLowerCase() === record.email.toLowerCase());
+      if (existingIdx >= 0) users[existingIdx] = { ...users[existingIdx], ...record };
+      else users.unshift(record);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(record));
+      renderUserHeaderState();
+      userAuthModal.classList.add("hidden");
+      toast(`Welcome, ${record.name}!`);
+    };
+
+    userLoginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      const found = users.find(x => x.email.toLowerCase() === ulEmail.value.trim().toLowerCase() && x.pass === ulPass.value);
+      if (!found) return toast("Invalid credentials.", "error");
+      sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(found));
+      renderUserHeaderState();
+      userAuthModal.classList.add("hidden");
+      toast(`Logged in as ${found.name}`);
+    };
+
+    userLogoutBtn.onclick = () => { sessionStorage.removeItem(SESSION_USER_KEY); renderUserHeaderState(); toast("Logged out."); };
+
+    openAdminBtn.onclick = () => {
+      if (sessionStorage.getItem(SESSION_ADMIN_KEY) === "true") { populateAdmin(); adminModal.classList.remove("hidden"); }
+      else loginModal.classList.remove("hidden");
+    };
+    closeLoginModal.onclick = () => loginModal.classList.add("hidden");
+    closeAdminModal.onclick = () => adminModal.classList.add("hidden");
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const uHash = await sha256(loginUser.value.trim());
+      const pHash = await sha256(loginPass.value);
+      if (uHash !== EXPECTED_USER_HASH || pHash !== EXPECTED_PASS_HASH) {
+        loginError.textContent = "Invalid admin credentials.";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      loginError.classList.add("hidden");
+      sessionStorage.setItem(SESSION_ADMIN_KEY, "true");
+      loginModal.classList.add("hidden");
+      populateAdmin();
+      adminModal.classList.remove("hidden");
+      toast("Admin unlocked!");
+    };
+
+    logoutBtn.onclick = () => { sessionStorage.removeItem(SESSION_ADMIN_KEY); adminModal.classList.add("hidden"); };
+
+    document.querySelectorAll(".admin-nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".admin-nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(btn.dataset.panel).classList.remove("hidden");
+      };
+    });
+
+    function populateAdmin() {
+      cfgBrandName.value = config.brandName;
+      cfgChannelId.value = config.channelId;
+      cfgPointsPerVideo.value = config.pointsPerVideo || 10;
+      cfgPerPage.value = config.videosPerPage;
+      cfgAccent.value = config.theme.accent;
+      adminTargetCount.textContent = String(config.totalExpectedVideos || 123);
+      adminGuestPointsVal.textContent = `${localStorage.getItem("dollarwowhub_guest_pts_v5") || 0} pts`;
+      codeEditorCss.value = config.customCss || "";
+      codeEditorJs.value = config.customJs || "";
+      renderAdminSocials();
+      renderAdminAds();
+      renderAdminVideos();
+      renderAdminUsersAndFollowers();
+    }
+
+    function renderAdminSocials() {
+      adminSocialsEditor.innerHTML = (config.socials || []).map((s, i) => `
+        <div class="admin-list-item" style="flex-wrap:wrap;">
+          <input class="form-control" style="max-width:160px;" value="${s.name}" data-sidx="${i}" data-field="name" placeholder="Name" />
+          <input class="form-control" style="flex:1; min-width:200px;" value="${s.url}" data-sidx="${i}" data-field="url" placeholder="https://..." />
+          <button type="button" class="btn btn-danger btn-sm" onclick="delSocial(${i})">Remove</button>
+        </div>
+      `).join("");
+      adminSocialsEditor.querySelectorAll("input").forEach(inp => {
+        inp.oninput = () => { config.socials[Number(inp.dataset.sidx)][inp.dataset.field] = inp.value; };
+      });
+    }
+    window.delSocial = (i) => { config.socials.splice(i, 1); renderAdminSocials(); };
+    addSocialRowBtn.onclick = () => {
+      config.socials.push({ name: "New Link", icon: "fa-solid fa-link", url: "https://" });
+      renderAdminSocials();
+    };
+
+    let uploadedAdDataUrl = "";
+    function updateAdPreview(src) {
+      const box = document.getElementById("adImgPreview");
+      if (!box) return;
+      if (src) {
+        box.innerHTML = `<img src="${src}" alt="Ad Preview" style="width:100%;height:100%;object-fit:cover;" />`;
+      } else {
+        box.textContent = "No thumbnail selected";
+      }
+    }
+    const adImgFileEl = document.getElementById("adImgFile");
+    if (adImgFileEl) {
+      adImgFileEl.onchange = () => {
+        const file = adImgFileEl.files && adImgFileEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedAdDataUrl = String(reader.result || "");
+          adImg.value = uploadedAdDataUrl;
+          updateAdPreview(uploadedAdDataUrl);
+        };
+        reader.readAsDataURL(file);
+      };
+    }
+    if (typeof adImg !== "undefined") {
+      adImg.addEventListener("input", () => {
+        uploadedAdDataUrl = "";
+        updateAdPreview(adImg.value.trim());
+      });
+    }
+    addAdForm.onsubmit = (e) => {
+      e.preventDefault();
+      const imgVal = uploadedAdDataUrl || adImg.value.trim();
+      config.ads.unshift({ id: "ad-" + Date.now(), title: adTitle.value.trim(), sub: adSub.value.trim(), slot: adSlot.value, url: adUrl.value.trim(), img: imgVal });
+      saveConfig(); applyConfig(); renderAdminAds(); e.target.reset(); uploadedAdDataUrl = ""; updateAdPreview(""); toast("Thumbnail ad added!");
+    };
+
+    function renderAdminAds() {
+      adminAdsList.innerHTML = (config.ads || []).map((a, i) => `
+        <div class="admin-list-item"><div><strong>${a.title}</strong> <span style="font-size:12px;color:var(--text-secondary);">(${a.slot})</span></div>
+        <button class="btn btn-danger btn-sm" onclick="delAd(${i})">Delete</button></div>
+      `).join("") || "<p>No ads active.</p>";
+    }
+    window.delAd = (i) => { config.ads.splice(i, 1); saveConfig(); applyConfig(); renderAdminAds(); };
+
+    addVideoForm.onsubmit = (e) => {
+      e.preventDefault();
+      const id = newVidId.value.trim();
+      config.manualVideos.unshift({ id, title: newVidTitle.value.trim(), category: newVidCat.value, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, date: new Date().toISOString() });
+      saveConfig(); renderVideos(); renderAdminVideos(); e.target.reset(); toast("Video added!");
+    };
+
+    function renderAdminVideos() {
+      adminVideosList.innerHTML = (config.manualVideos || []).map((v, i) => `
+        <div class="admin-list-item"><div><strong>${v.title}</strong> <span style="font-size:12px;color:var(--text-secondary);">(${v.category})</span></div>
+        <button class="btn btn-danger btn-sm" onclick="delVid(${i})">Delete</button></div>
+      `).join("") || "<p>No manual videos.</p>";
+    }
+    window.delVid = (i) => { config.manualVideos.splice(i, 1); saveConfig(); renderVideos(); renderAdminVideos(); };
+
+    function renderAdminUsersAndFollowers() {
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      adminSignupsList.innerHTML = users.map(u => `
+        <div class="admin-list-item"><div><strong>${u.name}</strong><div style="font-size:12px;color:var(--text-secondary);">${u.email} • ${u.whatsapp}</div></div><span style="color:#fde047;font-weight:700;">${u.points || 0} pts</span></div>
+      `).join("") || "<p>No signups yet.</p>";
+
+      const followers = JSON.parse(localStorage.getItem(FOLLOWERS_KEY) || "[]");
+      adminFollowersList.innerHTML = followers.map(f => `
+        <div class="admin-list-item"><div><strong>${f.name}</strong><div style="font-size:12px;color:var(--text-secondary);">${f.email}</div></div></div>
+      `).join("") || "<p>No followers yet.</p>";
+
+      const msgs = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]");
+      adminMessagesList.innerHTML = msgs.map(m => `
+        <div class="admin-list-item" style="flex-direction:column;align-items:flex-start;">
+          <strong>${m.name} • ${m.email} • WhatsApp: ${m.whatsapp}</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Address: ${m.address}</span>
+          <p style="font-size:13px;">${m.message}</p>
+        </div>
+      `).join("") || "<p>No messages.</p>";
+    }
+
+    applyCodeEditorBtn.onclick = () => {
+      config.customCss = codeEditorCss.value;
+      config.customJs = codeEditorJs.value;
+      saveConfig();
+      applyConfig();
+      try { if (config.customJs.trim()) new Function(config.customJs)(); toast("Live code applied!"); }
+      catch (err) { toast("JS error: " + err.message, "error"); }
+    };
+
+    saveAllBtn.onclick = () => {
+      config.brandName = cfgBrandName.value.trim() || "dollarwowhub";
+      config.channelId = cfgChannelId.value.trim() || DEFAULT_CONFIG.channelId;
+      config.pointsPerVideo = Math.max(1, Number(cfgPointsPerVideo.value) || 10);
+      config.videosPerPage = Math.max(1, Number(cfgPerPage.value) || 6);
+      config.theme.accent = cfgAccent.value;
+      saveConfig(); applyConfig(); toast("Saved & applied!");
+    };
+
+    restoreDefaultsBtn.onclick = () => {
+      config = structuredClone(DEFAULT_CONFIG);
+      saveConfig(); applyConfig(); populateAdmin(); toast("Restored defaults.");
+    };
+
+    videoSearch.addEventListener("input", e => { searchQuery = e.target.value; currentPage = 1; renderVideos(); });
+    syncNowBtn.onclick = () => syncYouTubeVideos(true);
+    hamburgerBtn.onclick = () => navLinks.classList.toggle("open");
+
+    document.getElementById("exportCatalogBtn").onclick = () => {
+      const data = JSON.stringify(getAllVideos(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dollarwowhub-123-catalog.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Catalog JSON exported!");
+    };
+
+    document.getElementById("importCatalogBtn").onclick = () => {
+      const raw = document.getElementById("bulkCatalogInput").value.trim();
+      if (!raw) return toast("Paste JSON or video lines first.", "error");
+      let incoming = [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          incoming = parsed.map(item => {
+            const id = String(item.id || "").trim();
+            const title = String(item.title || "YouTube Video").trim();
+            const category = item.category || inferCategory(title);
+            return id ? { id, title, category, date: item.date || new Date().toISOString(), thumb: item.thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
+          }).filter(Boolean);
+        }
+      } catch {
+        incoming = raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+          const parts = line.split("|").map(s => s.trim());
+          const id = (parts[0] || "").replace(/^.*(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11}).*$/, "$1");
+          const category = parts[1] && ["Gameplay","WOW Maps","Live","Tutorials"].includes(parts[1]) ? parts[1] : inferCategory(parts[2] || "");
+          const title = parts[2] || parts[1] || `Video ${id}`;
+          return id ? { id, title, category, date: new Date().toISOString(), thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
+        }).filter(Boolean);
+      }
+      if (!incoming.length) return toast("No valid YouTube IDs found.", "error");
+      const merged = new Map();
+      (config.manualVideos || []).forEach(v => merged.set(v.id, v));
+      incoming.forEach(v => merged.set(v.id, v));
+      config.manualVideos = Array.from(merged.values());
+      saveConfig();
+      renderVideos();
+      renderAdminVideos();
+      toast(`Imported ${incoming.length} videos (Total saved: ${config.manualVideos.length})`);
+    };
+
+
+    const FIRST_VISIT_KEY = "dollarwowhub_first_visit_done_v6";
+    const firstTimeModal = document.getElementById("firstTimeModal");
+    if (firstTimeModal && !localStorage.getItem(FIRST_VISIT_KEY)) {
+      firstTimeModal.classList.remove("hidden");
+    }
+    function dismissFirstTime() {
+      localStorage.setItem(FIRST_VISIT_KEY, "1");
+      if (firstTimeModal) firstTimeModal.classList.add("hidden");
+    }
+    document.getElementById("enterSiteBtn")?.addEventListener("click", dismissFirstTime);
+    document.getElementById("jumpVideosBtn")?.addEventListener("click", dismissFirstTime);
+
+    renderCategories();
+    applyConfig();
+    syncYouTubeVideos(false);
+  </script>
+</body>
+</html>
